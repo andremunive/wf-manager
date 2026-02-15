@@ -1,0 +1,106 @@
+<div class="navbar-wrapper">
+<header class="navbar">
+  <a
+    *ngIf="basePath"
+    [routerLink]="basePath + '/home'"
+    class="navbar__brand"
+    aria-label="Wolf Fitness - Inicio"
+  >
+    <img
+      src="assets/images/png/nobg-wolf.png"
+      alt=""
+      class="navbar__logo"
+    />
+    <span class="navbar__brand-text">Wolf Fitness</span>
+  </a>
+  <div *ngIf="!basePath" class="navbar__brand" aria-label="Wolf Fitness">
+    <img
+      src="assets/images/png/nobg-wolf.png"
+      alt=""
+      class="navbar__logo"
+    />
+    <span class="navbar__brand-text">Wolf Fitness</span>
+  </div>
+
+  <!-- Desktop: enlaces con routing (Inicio y Clientes) -->
+  <nav class="navbar__desktop-nav">
+    <ng-container *ngFor="let item of items">
+      <a
+        *ngIf="getFullPath(item); else noLink"
+        [routerLink]="getFullPath(item)"
+        routerLinkActive="navbar__link--active"
+        [routerLinkActiveOptions]="{ exact: item.path === '/home' }"
+        class="navbar__link"
+      >
+        <mat-icon class="navbar__link-icon">{{ item.icon }}</mat-icon>
+        <span>{{ item.label }}</span>
+      </a>
+      <ng-template #noLink>
+        <span class="navbar__link">
+          <mat-icon class="navbar__link-icon">{{ item.icon }}</mat-icon>
+          <span>{{ item.label }}</span>
+        </span>
+      </ng-template>
+    </ng-container>
+  </nav>
+
+  <div class="navbar__actions">
+    <button
+      type="button"
+      class="navbar__menu-btn"
+      (click)="toggleMenu()"
+      [attr.aria-expanded]="menuOpen"
+      aria-label="Abrir menú"
+      aria-controls="navbar-dropdown"
+    >
+      <mat-icon>{{ menuOpen ? 'close' : 'menu' }}</mat-icon>
+    </button>
+    <button
+      type="button"
+      class="navbar__logout navbar__logout--desktop"
+      aria-label="Cerrar sesión"
+      (click)="logout()"
+    >
+      <mat-icon>logout</mat-icon>
+      <span>Cerrar sesión</span>
+    </button>
+  </div>
+</header>
+
+<!-- Mobile: menú desplegable con animación en cascada -->
+<div
+  id="navbar-dropdown"
+  class="navbar__dropdown"
+  [class.navbar__dropdown--open]="menuOpen"
+  *ngIf="menuOpen"
+  @menuCascade
+>
+  <ng-container *ngFor="let item of items">
+    <a
+      *ngIf="getFullPath(item); else noLinkDropdown"
+      [routerLink]="getFullPath(item)"
+      routerLinkActive="navbar__dropdown-item--active"
+      [routerLinkActiveOptions]="{ exact: item.path === '/home' }"
+      class="navbar__dropdown-item"
+      (click)="closeMenu()"
+    >
+      <mat-icon class="navbar__dropdown-icon">{{ item.icon }}</mat-icon>
+      <span>{{ item.label }}</span>
+    </a>
+    <ng-template #noLinkDropdown>
+      <span class="navbar__dropdown-item" (click)="closeMenu()">
+        <mat-icon class="navbar__dropdown-icon">{{ item.icon }}</mat-icon>
+        <span>{{ item.label }}</span>
+      </span>
+    </ng-template>
+  </ng-container>
+  <button
+    type="button"
+    class="navbar__dropdown-item navbar__dropdown-item--logout"
+    (click)="logout()"
+  >
+    <mat-icon class="navbar__dropdown-icon">logout</mat-icon>
+    <span>Cerrar sesión</span>
+  </button>
+</div>
+</div>

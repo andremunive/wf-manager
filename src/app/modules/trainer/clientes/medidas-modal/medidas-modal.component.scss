@@ -1,0 +1,220 @@
+.medidas-modal {
+  --modal-bg: #fff;
+  --modal-text: #334155;
+  --modal-text-muted: #64748b;
+  --modal-accent: #1e293b;
+  --modal-border: #e2e8f0;
+  --modal-radius: 0.75rem;
+
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 2rem 1rem 3rem;
+  background: rgba(0, 0, 0, 0.4);
+  overflow-y: auto;
+}
+
+.medidas-modal__panel {
+  position: relative;
+  width: 100%;
+  max-width: 22rem;
+  margin: auto;
+  padding: 1.5rem;
+  background: var(--modal-bg);
+  border-radius: var(--modal-radius);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.medidas-modal__close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: none;
+  border-radius: 0.5rem;
+  background: transparent;
+  color: var(--modal-text-muted);
+  cursor: pointer;
+
+  &:hover {
+    background: rgba(0, 0, 0, 0.06);
+    color: var(--modal-text);
+  }
+
+  mat-icon {
+    width: 1.25rem;
+    height: 1.25rem;
+    font-size: 1.25rem;
+  }
+}
+
+.medidas-modal__title {
+  margin: 0 0 1.25rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--modal-text);
+}
+
+.medidas-modal__options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.medidas-modal__option {
+  display: block;
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--modal-border);
+  border-radius: var(--modal-radius);
+  background: var(--modal-bg);
+  font-size: 0.9375rem;
+  color: var(--modal-text);
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+
+  &:hover {
+    background: #f8fafc;
+  }
+
+  &--selected {
+    border-color: var(--modal-accent);
+    background: rgba(99, 102, 241, 0.08);
+    color: var(--modal-accent);
+  }
+}
+
+// Sección expandible con animación en cascada
+.medidas-modal__expand {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease-out;
+}
+
+.medidas-modal__expand--open {
+  max-height: 20rem;
+  transition: max-height 0.4s ease-in;
+}
+
+.medidas-modal__expand-inner {
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--modal-border);
+  margin-top: 0.25rem;
+}
+
+.medidas-modal__expand-label {
+  margin: 0 0 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--modal-text-muted);
+}
+
+.medidas-modal__toggles {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+// Checkbox tipo slider (toggle)
+.medidas-modal__toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.medidas-modal__expand--open .medidas-modal__toggle--1 {
+  animation: medidas-fade-in 0.3s ease-out 0.1s both;
+}
+
+.medidas-modal__expand--open .medidas-modal__toggle--2 {
+  animation: medidas-fade-in 0.3s ease-out 0.2s both;
+}
+
+@keyframes medidas-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.medidas-modal__toggle-input {
+  position: absolute;
+  width: 0;
+  height: 0;
+  opacity: 0;
+}
+
+.medidas-modal__toggle-slider {
+  position: relative;
+  flex-shrink: 0;
+  width: 2.75rem;
+  height: 1.5rem;
+  background: var(--modal-border);
+  border-radius: 999px;
+  transition: background 0.2s;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0.2rem;
+    left: 0.2rem;
+    width: 1.1rem;
+    height: 1.1rem;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s;
+  }
+}
+
+.medidas-modal__toggle-input:checked + .medidas-modal__toggle-slider {
+  background: var(--modal-accent);
+
+  &::after {
+    transform: translateX(1.25rem);
+  }
+}
+
+.medidas-modal__toggle-text {
+  font-size: 0.9375rem;
+  color: var(--modal-text);
+}
+
+.medidas-modal__btn-continuar {
+  display: block;
+  width: 100%;
+  margin-top: 1.25rem;
+  padding: 0.75rem 1rem;
+  border: none;
+  border-radius: var(--modal-radius);
+  background: var(--modal-accent);
+  color: #fff;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, opacity 0.2s;
+
+  &:hover:not(:disabled) {
+    background: #334155;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}

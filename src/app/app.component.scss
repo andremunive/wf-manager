@@ -1,0 +1,19 @@
+.app-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.app-main {
+  position: relative;
+  z-index: 0;
+  flex: 1;
+  min-width: 0;
+  padding: 0.5rem;
+  background-color: #f1f5f9;
+}
+
+.app-layout--with-navbar .app-main {
+  padding: 0.5rem;
+}

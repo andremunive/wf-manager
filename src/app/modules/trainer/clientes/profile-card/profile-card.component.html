@@ -1,0 +1,42 @@
+<article class="profile-card">
+  <header class="profile-card__header">
+    <img
+      [src]="avatarSrc"
+      alt=""
+      class="profile-card__avatar"
+    />
+    <span
+      class="profile-card__badge"
+      [class.profile-card__badge--activo]="estado === 'Activo'"
+      [class.profile-card__badge--vencido]="estado === 'Vencido'"
+      [class.profile-card__badge--por-vencer]="estado === 'Por vencer' || estado === 'Vence hoy'"
+    >
+      {{ estado }}
+    </span>
+  </header>
+  <div class="profile-card__body">
+    <h3 class="profile-card__name">{{ nombre }}</h3>
+    <p class="profile-card__meta">{{ fechaNacimiento }}</p>
+    <div class="profile-card__details">
+      <span class="profile-card__detail">
+        <mat-icon class="profile-card__detail-icon">event_note</mat-icon>
+        {{ fechaVencimiento }}
+      </span>
+      <span class="profile-card__detail">
+        <mat-icon class="profile-card__detail-icon">link</mat-icon>
+        {{ plan }}
+      </span>
+    </div>
+  </div>
+  <footer class="profile-card__actions">
+    <button type="button" class="profile-card__btn" aria-label="Medidas" (click)="medidasClick.emit()">
+      <mat-icon>straighten</mat-icon>
+    </button>
+    <button type="button" class="profile-card__btn" aria-label="Ver">
+      <mat-icon>visibility</mat-icon>
+    </button>
+    <button type="button" class="profile-card__btn" aria-label="Pago">
+      <mat-icon>attach_money</mat-icon>
+    </button>
+  </footer>
+</article>

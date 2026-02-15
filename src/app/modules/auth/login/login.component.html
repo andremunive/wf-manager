@@ -1,0 +1,95 @@
+<div class="login-page">
+  <div class="login-card">
+    <header class="login-header">
+      <div class="logo">
+        <img
+          src="assets/images/png/nobg-wolf.png"
+          alt=""
+          class="logo-icon"
+          aria-hidden="true"
+        />
+        <h1 class="logo-title">WOLF FITNESS</h1>
+        <p class="logo-subtitle">Inicia sesión en tu cuenta</p>
+      </div>
+    </header>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="login-form">
+      <div class="login-email-wrap" #emailWrap>
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Correo electrónico</mat-label>
+          <input
+            matInput
+            type="email"
+            formControlName="email"
+            placeholder="tu@correo.com"
+            autocomplete="email"
+            (input)="onEmailInput()"
+            (focus)="onEmailFocus()"
+          />
+          <mat-icon matPrefix>email</mat-icon>
+          <mat-error
+            *ngIf="form.get('email')?.invalid && form.get('email')?.touched"
+          >
+            Ingresa un correo válido
+          </mat-error>
+        </mat-form-field>
+        <div
+          class="login-domain-dropdown"
+          *ngIf="showDomainDropdown"
+          (click)="$event.stopPropagation()"
+        >
+          <button
+            *ngFor="let domain of emailDomains"
+            type="button"
+            class="login-domain-option"
+            (click)="selectDomain(domain)"
+          >
+            {{ domain }}
+          </button>
+        </div>
+      </div>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Contraseña</mat-label>
+        <input
+          matInput
+          [type]="hidePassword ? 'password' : 'text'"
+          formControlName="password"
+          placeholder="••••••••"
+          autocomplete="current-password"
+        />
+        <mat-icon matPrefix>lock</mat-icon>
+        <button
+          mat-icon-button
+          matSuffix
+          type="button"
+          (click)="togglePasswordVisibility()"
+          [attr.aria-label]="
+            hidePassword ? 'Mostrar contraseña' : 'Ocultar contraseña'
+          "
+          tabindex="-1"
+        >
+          <mat-icon>{{
+            hidePassword ? "visibility_off" : "visibility"
+          }}</mat-icon>
+        </button>
+        <mat-error
+          *ngIf="form.get('password')?.invalid && form.get('password')?.touched"
+        >
+          Mínimo 6 caracteres
+        </mat-error>
+      </mat-form-field>
+
+      <button
+        mat-flat-button
+        type="submit"
+        class="login-button"
+        [disabled]="form.invalid || loading"
+      >
+        {{ loading ? 'Iniciando sesión...' : 'Iniciar sesión' }}
+      </button>
+    </form>
+  </div>
+
+  <div class="login-bg" aria-hidden="true"></div>
+</div>

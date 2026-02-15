@@ -1,0 +1,435 @@
+<div class="clientes">
+  <header class="clientes__header">
+    <h1 class="clientes__title">Clientes</h1>
+    <div class="clientes__metrics">
+      <div class="clientes__metric">
+        <span class="clientes__metric-label"
+          >Activos ({{ metrics.activos.count }})</span
+        >
+        <div class="clientes__metric-bar">
+          <div
+            class="clientes__metric-fill clientes__metric-fill--green"
+            [style.width.%]="metrics.activos.percent"
+          ></div>
+        </div>
+        <span class="clientes__metric-value clientes__metric-value--green"
+          >{{ metrics.activos.percent }}%</span
+        >
+      </div>
+      <div class="clientes__metric">
+        <span class="clientes__metric-label"
+          >Pendientes ({{ metrics.pendientes.count }})</span
+        >
+        <div class="clientes__metric-bar">
+          <div
+            class="clientes__metric-fill clientes__metric-fill--yellow"
+            [style.width.%]="metrics.pendientes.percent"
+          ></div>
+        </div>
+        <span class="clientes__metric-value clientes__metric-value--yellow"
+          >{{ metrics.pendientes.percent }}%</span
+        >
+      </div>
+      <div class="clientes__metric">
+        <span class="clientes__metric-label"
+          >Retirados ({{ metrics.retirados.count }})</span
+        >
+        <div class="clientes__metric-bar">
+          <div
+            class="clientes__metric-fill clientes__metric-fill--red"
+            [style.width.%]="metrics.retirados.percent"
+          ></div>
+        </div>
+        <span class="clientes__metric-value clientes__metric-value--red"
+          >{{ metrics.retirados.percent }}%</span
+        >
+      </div>
+    </div>
+  </header>
+
+  <div class="clientes__toolbar">
+    <div class="clientes__filters">
+      <div class="clientes__filter-dropdown-wrap">
+        <div
+          class="clientes__filter-box"
+          (click)="togglePlan($event)"
+          role="button"
+          tabindex="0"
+        >
+          <span class="clientes__filter-box-text">{{
+            selectedPlan ?? "Plan"
+          }}</span>
+          <mat-icon class="clientes__filter-box-icon">arrow_drop_down</mat-icon>
+        </div>
+        <div class="clientes__filter-menu" *ngIf="planOpen">
+          <button
+            type="button"
+            class="clientes__filter-menu-item"
+            (click)="selectPlan(null)"
+          >
+            Todos
+          </button>
+          <button
+            type="button"
+            class="clientes__filter-menu-item"
+            (click)="selectPlan('3 Días')"
+          >
+            3 Días
+          </button>
+          <button
+            type="button"
+            class="clientes__filter-menu-item"
+            (click)="selectPlan('6 Días')"
+          >
+            6 Días
+          </button>
+        </div>
+      </div>
+      <div class="clientes__filter-dropdown-wrap">
+        <div
+          class="clientes__filter-box"
+          (click)="toggleEstado($event)"
+          role="button"
+          tabindex="0"
+        >
+          <span class="clientes__filter-box-text">{{
+            selectedEstado ?? "Estado"
+          }}</span>
+          <mat-icon class="clientes__filter-box-icon">arrow_drop_down</mat-icon>
+        </div>
+        <div class="clientes__filter-menu" *ngIf="estadoOpen">
+          <button
+            type="button"
+            class="clientes__filter-menu-item"
+            (click)="selectEstado(null)"
+          >
+            Todos
+          </button>
+          <button
+            type="button"
+            class="clientes__filter-menu-item"
+            (click)="selectEstado('Activo')"
+          >
+            Activo
+          </button>
+          <button
+            type="button"
+            class="clientes__filter-menu-item"
+            (click)="selectEstado('Por vencer')"
+          >
+            Por vencer
+          </button>
+          <button
+            type="button"
+            class="clientes__filter-menu-item"
+            (click)="selectEstado('Vence hoy')"
+          >
+            Vence hoy
+          </button>
+          <button
+            type="button"
+            class="clientes__filter-menu-item"
+            (click)="selectEstado('Vencido')"
+          >
+            Vencido
+          </button>
+        </div>
+      </div>
+      <div class="clientes__filter-date-range clientes__filter-dropdown-wrap">
+        <div
+          class="clientes__filter-box clientes__filter-box--date clientes__filter-box--date-single"
+          (click)="toggleFechaPago($event)"
+          role="button"
+          tabindex="0"
+        >
+          <span class="clientes__filter-box-placeholder">{{
+            fechaPagoDisplay
+          }}</span>
+          <mat-icon
+            class="clientes__filter-box-icon clientes__filter-box-icon--suffix"
+            >calendar_today</mat-icon
+          >
+        </div>
+        <div
+          class="clientes__filter-menu clientes__filter-menu--date"
+          *ngIf="fechaPagoOpen"
+        >
+          <div class="clientes__filter-date-fields">
+            <label class="clientes__filter-date-label-inline">Desde</label>
+            <input
+              type="date"
+              class="clientes__filter-date-input"
+              [(ngModel)]="fechaDesde"
+            />
+            <label class="clientes__filter-date-label-inline">Hasta</label>
+            <input
+              type="date"
+              class="clientes__filter-date-input"
+              [(ngModel)]="fechaHasta"
+            />
+          </div>
+          <button
+            type="button"
+            class="clientes__filter-menu-btn"
+            (click)="applyFechaPago()"
+          >
+            Aplicar
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="clientes__search-wrap">
+      <mat-icon class="clientes__search-icon">search</mat-icon>
+      <input
+        type="text"
+        class="clientes__search"
+        placeholder="Buscar"
+        [(ngModel)]="searchTerm"
+        (ngModelChange)="onSearchChange()"
+      />
+    </div>
+    <div class="clientes__toolbar-actions">
+      <button
+        type="button"
+        class="clientes__btn clientes__btn--icon"
+        aria-label="Añadir"
+        (click)="openOrigenClienteModal()"
+      >
+        <mat-icon>add</mat-icon>
+        <span>Agregar cliente</span>
+      </button>
+      <button type="button" class="clientes__btn clientes__btn--secondary">
+        <mat-icon>file_download</mat-icon>
+        <span>Exportar</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Vista mobile: cards en columna -->
+  <div class="clientes__cards">
+    <ng-container *ngIf="loadingClientes">
+      <div
+        *ngFor="let _ of skeletonCards"
+        class="clientes__skeleton-card"
+        aria-hidden="true"
+      >
+        <div class="clientes__skeleton-card-header">
+          <span class="clientes__skeleton clientes__skeleton-avatar"></span>
+          <span class="clientes__skeleton clientes__skeleton-badge"></span>
+        </div>
+        <div class="clientes__skeleton-card-body">
+          <span
+            class="clientes__skeleton clientes__skeleton-line clientes__skeleton-line--name"
+          ></span>
+          <span
+            class="clientes__skeleton clientes__skeleton-line clientes__skeleton-line--meta"
+          ></span>
+          <div class="clientes__skeleton-card-details">
+            <span
+              class="clientes__skeleton clientes__skeleton-line clientes__skeleton-line--detail"
+            ></span>
+            <span
+              class="clientes__skeleton clientes__skeleton-line clientes__skeleton-line--detail"
+            ></span>
+          </div>
+        </div>
+        <div class="clientes__skeleton-card-footer">
+          <span class="clientes__skeleton clientes__skeleton-icon"></span>
+          <span class="clientes__skeleton clientes__skeleton-icon"></span>
+          <span class="clientes__skeleton clientes__skeleton-icon"></span>
+        </div>
+      </div>
+    </ng-container>
+    <ng-container *ngIf="!loadingClientes">
+      <app-profile-card
+        *ngFor="let cliente of clientes"
+        [genero]="cliente.genero"
+        [nombre]="cliente.nombre"
+        [fechaNacimiento]="cliente.fechaNacimiento"
+        [estado]="cliente.estado"
+        [fechaVencimiento]="cliente.fechaVencimiento"
+        [plan]="cliente.plan"
+        (medidasClick)="openMedidasModal()"
+      />
+    </ng-container>
+  </div>
+
+  <!-- Vista desktop: tabla -->
+  <div class="clientes__table-card">
+    <table class="clientes__table">
+      <thead>
+        <tr>
+          <th class="clientes__th">Nombre</th>
+          <th class="clientes__th">Fecha de nacimiento</th>
+          <th class="clientes__th">Plan</th>
+          <th class="clientes__th">Fecha de vencimiento</th>
+          <th class="clientes__th">Estado</th>
+          <th class="clientes__th clientes__th--actions">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <ng-container *ngIf="loadingClientes">
+          <tr
+            *ngFor="let _ of skeletonTableRows"
+            class="clientes__row clientes__row--skeleton"
+            aria-hidden="true"
+          >
+            <td class="clientes__td">
+              <span
+                class="clientes__skeleton clientes__skeleton-cell clientes__skeleton-cell--nombre"
+              ></span>
+            </td>
+            <td class="clientes__td">
+              <span
+                class="clientes__skeleton clientes__skeleton-cell clientes__skeleton-cell--fecha"
+              ></span>
+            </td>
+            <td class="clientes__td">
+              <span
+                class="clientes__skeleton clientes__skeleton-cell clientes__skeleton-cell--plan"
+              ></span>
+            </td>
+            <td class="clientes__td">
+              <span
+                class="clientes__skeleton clientes__skeleton-cell clientes__skeleton-cell--fecha"
+              ></span>
+            </td>
+            <td class="clientes__td">
+              <span
+                class="clientes__skeleton clientes__skeleton-cell clientes__skeleton-cell--badge"
+              ></span>
+            </td>
+            <td class="clientes__td clientes__td--actions">
+              <span
+                class="clientes__skeleton clientes__skeleton-cell clientes__skeleton-cell--actions"
+              ></span>
+            </td>
+          </tr>
+        </ng-container>
+        <ng-container *ngIf="!loadingClientes">
+          <tr
+            *ngFor="let cliente of clientes; let i = index"
+            class="clientes__row"
+          >
+            <td class="clientes__td">
+              <span class="clientes__name">{{ cliente.nombre }}</span>
+            </td>
+            <td class="clientes__td">{{ cliente.fechaNacimiento }}</td>
+            <td class="clientes__td">{{ cliente.plan }}</td>
+            <td class="clientes__td">{{ cliente.fechaVencimiento }}</td>
+            <td class="clientes__td">
+              <span
+                class="clientes__badge"
+                [class.clientes__badge--activo]="cliente.estado === 'Activo'"
+                [class.clientes__badge--vencido]="cliente.estado === 'Vencido'"
+                [class.clientes__badge--por-vencer]="
+                  cliente.estado === 'Por vencer'
+                "
+              >
+                {{ cliente.estado }}
+              </span>
+            </td>
+            <td class="clientes__td clientes__td--actions">
+              <div class="clientes__actions-cell">
+                <div class="clientes__actions-dropdown-wrap">
+                  <button
+                    type="button"
+                    class="clientes__action-btn clientes__action-btn--menu"
+                    aria-label="Más opciones"
+                    (click)="toggleActionsMenu($event, i)"
+                  >
+                    <mat-icon>more_vert</mat-icon>
+                  </button>
+                  <div
+                    class="clientes__actions-menu clientes__filter-menu"
+                    *ngIf="actionsMenuOpenIndex === i"
+                  >
+                    <button
+                      *ngFor="let opt of actionsMenuOptions"
+                      type="button"
+                      class="clientes__filter-menu-item"
+                      (click)="onActionClick(opt, i)"
+                    >
+                      {{ opt }}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </td>
+          </tr>
+        </ng-container>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Paginador fijo (solo desktop) -->
+  <div class="clientes__pagination-bar">
+    <span class="clientes__pagination-resultado">
+      Resultado: {{ resultadoFrom }} - {{ resultadoTo }} de {{ totalItems }}
+    </span>
+    <div class="clientes__pagination-controls">
+      <div class="clientes__pagination-size">
+        <label class="clientes__pagination-size-label">Mostrar</label>
+        <select
+          class="clientes__pagination-size-select"
+          [ngModel]="pageSize"
+          (ngModelChange)="setPageSize($event)"
+        >
+          <option *ngFor="let opt of pageSizeOptions" [ngValue]="opt">
+            {{ opt }}
+          </option>
+        </select>
+        <span class="clientes__pagination-size-suffix">por página</span>
+      </div>
+      <div class="clientes__pagination-pages">
+        <button
+          type="button"
+          class="clientes__pagination-btn"
+          [disabled]="currentPage <= 1"
+          (click)="prevPage()"
+          aria-label="Página anterior"
+        >
+          Anterior
+        </button>
+        <button
+          *ngFor="let p of pageNumbers"
+          type="button"
+          class="clientes__pagination-page"
+          [class.clientes__pagination-page--current]="p === currentPage"
+          (click)="setPage(p)"
+        >
+          {{ p }}
+        </button>
+        <button
+          type="button"
+          class="clientes__pagination-btn"
+          [disabled]="currentPage >= totalPages"
+          (click)="nextPage()"
+          aria-label="Página siguiente"
+        >
+          Siguiente
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <app-medidas-modal
+    [isOpen]="medidasModalOpen"
+    (close)="closeMedidasModal()"
+  />
+
+  <app-origen-cliente-modal
+    [isOpen]="origenClienteModalOpen"
+    (close)="closeOrigenClienteModal()"
+    (continuar)="onOrigenClienteContinuar($event)"
+  />
+
+  <app-datos-cliente-modal
+    [isOpen]="datosClienteModalOpen"
+    [origen]="agregarClienteOrigen"
+    [clienteParaEditar]="clienteParaEditar"
+    (close)="closeDatosClienteModal()"
+    (registered)="onClienteRegistrado()"
+    (saved)="onClienteGuardado($event)"
+  />
+</div>

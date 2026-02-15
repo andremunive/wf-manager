@@ -1,0 +1,80 @@
+<div class="medidas-modal" *ngIf="isOpen" (click)="onBackdropClick()">
+  <div class="medidas-modal__panel" (click)="onPanelClick($event)">
+    <button
+      type="button"
+      class="medidas-modal__close"
+      aria-label="Cerrar"
+      (click)="onClose()"
+    >
+      <mat-icon>close</mat-icon>
+    </button>
+
+    <h2 class="medidas-modal__title">Medidas</h2>
+
+    <!-- Opciones principales: Comparar, Historial, Registrar -->
+    <div class="medidas-modal__options">
+      <button
+        type="button"
+        class="medidas-modal__option"
+        [class.medidas-modal__option--selected]="selectedOption === 'comparar'"
+        (click)="selectOption('comparar')"
+      >
+        Comparar
+      </button>
+      <button
+        type="button"
+        class="medidas-modal__option"
+        [class.medidas-modal__option--selected]="selectedOption === 'historial'"
+        (click)="selectOption('historial')"
+      >
+        Historial
+      </button>
+      <button
+        type="button"
+        class="medidas-modal__option"
+        [class.medidas-modal__option--selected]="selectedOption === 'registrar'"
+        (click)="selectOption('registrar')"
+      >
+        Registrar
+      </button>
+    </div>
+
+    <!-- Sección expandible: Registrar (con animación en cascada) -->
+    <div
+      class="medidas-modal__expand"
+      [class.medidas-modal__expand--open]="showRegistrarSection"
+    >
+      <div class="medidas-modal__expand-inner">
+        <p class="medidas-modal__expand-label">Selecciona al menos una opción:</p>
+        <div class="medidas-modal__toggles">
+          <label class="medidas-modal__toggle medidas-modal__toggle--1">
+            <input
+              type="checkbox"
+              class="medidas-modal__toggle-input"
+              [(ngModel)]="medidasCorporales"
+            />
+            <span class="medidas-modal__toggle-slider"></span>
+            <span class="medidas-modal__toggle-text">Medidas corporales</span>
+          </label>
+          <label class="medidas-modal__toggle medidas-modal__toggle--2">
+            <input
+              type="checkbox"
+              class="medidas-modal__toggle-input"
+              [(ngModel)]="porcentajeGrasa"
+            />
+            <span class="medidas-modal__toggle-slider"></span>
+            <span class="medidas-modal__toggle-text">Porcentaje de grasa</span>
+          </label>
+        </div>
+        <button
+          type="button"
+          class="medidas-modal__btn-continuar"
+          [disabled]="!canContinue"
+          (click)="onContinuar()"
+        >
+          Continuar
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

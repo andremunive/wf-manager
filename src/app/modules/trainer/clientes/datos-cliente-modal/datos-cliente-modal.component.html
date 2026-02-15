@@ -1,0 +1,167 @@
+<div class="datos-modal" *ngIf="isOpen" (click)="onBackdropClick()">
+  <div class="datos-modal__panel" (click)="onPanelClick($event)">
+    <button
+      type="button"
+      class="datos-modal__close"
+      aria-label="Cerrar"
+      (click)="onClose()"
+    >
+      <mat-icon>close</mat-icon>
+    </button>
+
+    <h2 class="datos-modal__title">{{ title }}</h2>
+
+    <form [formGroup]="form">
+      <!-- Step 1: Datos personales -->
+      <div class="datos-modal__step" *ngIf="currentStep === 1">
+        <label class="datos-modal__label" for="nombre">Nombre</label>
+        <input
+          id="nombre"
+          type="text"
+          class="datos-modal__input"
+          [class.datos-modal__input--changed]="isFieldChanged('nombre')"
+          formControlName="nombre"
+          placeholder="Nombre completo"
+          autocomplete="name"
+        />
+        <div
+          *ngIf="form.get('nombre')?.invalid && form.get('nombre')?.touched"
+          class="datos-modal__error"
+        >
+          Ingresa el nombre
+        </div>
+
+        <label class="datos-modal__label">Género</label>
+        <div class="datos-modal__options">
+          <button
+            *ngFor="let opt of generoOpciones"
+            type="button"
+            class="datos-modal__option"
+            [class.datos-modal__option--selected]="
+              form.get('genero')?.value === opt.value
+            "
+            [class.datos-modal__option--changed]="isFieldChanged('genero')"
+            (click)="form.get('genero')?.setValue(opt.value)"
+          >
+            {{ opt.label }}
+          </button>
+        </div>
+        <div
+          *ngIf="form.get('genero')?.invalid && form.get('genero')?.touched"
+          class="datos-modal__error"
+        >
+          Selecciona el género
+        </div>
+
+        <label class="datos-modal__label" for="fecha_nacimiento"
+          >Fecha de nacimiento</label
+        >
+        <input
+          id="fecha_nacimiento"
+          type="date"
+          class="datos-modal__input"
+          [class.datos-modal__input--changed]="isFieldChanged('fecha_nacimiento')"
+          formControlName="fecha_nacimiento"
+        />
+        <div
+          *ngIf="
+            form.get('fecha_nacimiento')?.invalid &&
+            form.get('fecha_nacimiento')?.touched
+          "
+          class="datos-modal__error"
+        >
+          Ingresa la fecha de nacimiento
+        </div>
+      </div>
+
+      <!-- Step 2: Contacto y ubicación -->
+      <div class="datos-modal__step" *ngIf="currentStep === 2">
+        <label class="datos-modal__label" for="whatsapp">WhatsApp</label>
+        <input
+          id="whatsapp"
+          type="tel"
+          class="datos-modal__input"
+          [class.datos-modal__input--changed]="isFieldChanged('whatsapp')"
+          formControlName="whatsapp"
+          placeholder="WhatsApp"
+          autocomplete="tel"
+        />
+        <div
+          *ngIf="form.get('whatsapp')?.invalid && form.get('whatsapp')?.touched"
+          class="datos-modal__error"
+        >
+          {{
+            form.get('whatsapp')?.errors?.['whatsappMinLength']
+              ? 'Solo números, mínimo 8 dígitos'
+              : 'Ingresa el WhatsApp'
+          }}
+        </div>
+
+        <label class="datos-modal__label" for="email">Email</label>
+        <input
+          id="email"
+          type="email"
+          class="datos-modal__input"
+          [class.datos-modal__input--changed]="isFieldChanged('email')"
+          formControlName="email"
+          placeholder="correo@ejemplo.com"
+          autocomplete="email"
+        />
+        <div
+          *ngIf="form.get('email')?.invalid && form.get('email')?.touched"
+          class="datos-modal__error"
+        >
+          Ingresa un email válido
+        </div>
+
+        <label class="datos-modal__label" for="barrio">Barrio</label>
+        <input
+          id="barrio"
+          type="text"
+          class="datos-modal__input"
+          [class.datos-modal__input--changed]="isFieldChanged('barrio')"
+          formControlName="barrio"
+          placeholder="Barrio o zona"
+          autocomplete="address-level2"
+        />
+        <div
+          *ngIf="form.get('barrio')?.invalid && form.get('barrio')?.touched"
+          class="datos-modal__error"
+        >
+          Ingresa el barrio
+        </div>
+      </div>
+
+      <div class="datos-modal__actions">
+        <button
+          *ngIf="currentStep === 2"
+          type="button"
+          class="datos-modal__btn datos-modal__btn--secondary"
+          (click)="prevStep()"
+        >
+          Anterior
+        </button>
+        <ng-container [ngSwitch]="currentStep">
+          <button
+            *ngSwitchCase="1"
+            type="button"
+            class="datos-modal__btn datos-modal__btn--primary"
+            [disabled]="!isStep1Valid"
+            (click)="nextStep()"
+          >
+            Siguiente
+          </button>
+          <button
+            *ngSwitchCase="2"
+            type="button"
+            class="datos-modal__btn datos-modal__btn--primary"
+            [disabled]="isEditMode ? !canSaveInEditMode : !isStep2Valid"
+            (click)="onContinuar()"
+          >
+            {{ isEditMode ? 'Guardar' : 'Registrar' }}
+          </button>
+        </ng-container>
+      </div>
+    </form>
+  </div>
+</div>

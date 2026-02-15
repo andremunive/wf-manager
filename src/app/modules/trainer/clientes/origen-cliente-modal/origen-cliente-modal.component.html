@@ -1,0 +1,62 @@
+<div class="origen-modal" *ngIf="isOpen" (click)="onBackdropClick()">
+  <div class="origen-modal__panel" (click)="onPanelClick($event)">
+    <button
+      type="button"
+      class="origen-modal__close"
+      aria-label="Cerrar"
+      (click)="onClose()"
+    >
+      <mat-icon>close</mat-icon>
+    </button>
+
+    <h2 class="origen-modal__title">Origen del cliente</h2>
+
+    <form [formGroup]="form" (ngSubmit)="onContinuar()">
+      <div class="origen-modal__options">
+        <button
+          *ngFor="let opt of opciones"
+          type="button"
+          class="origen-modal__option"
+          [class.origen-modal__option--selected]="selectedOrigen === opt.value"
+          (click)="selectOrigen(opt.value)"
+        >
+          {{ opt.label }}
+        </button>
+      </div>
+
+      <!-- Sección expandible: Referido por (animación en cascada) -->
+      <div
+        class="origen-modal__expand"
+        [class.origen-modal__expand--open]="showReferidoPor"
+      >
+        <div class="origen-modal__expand-inner">
+          <label class="origen-modal__expand-label" for="referido-por"
+            >¿Quién lo refirió?</label
+          >
+          <input
+            id="referido-por"
+            type="text"
+            class="origen-modal__input origen-modal__input--cascade"
+            formControlName="referido_por"
+            placeholder="Nombre de quien refirió"
+            autocomplete="off"
+          />
+          <div
+            *ngIf="form.get('referido_por')?.invalid && form.get('referido_por')?.touched"
+            class="origen-modal__error"
+          >
+            Indica quién lo refirió
+          </div>
+        </div>
+      </div>
+
+      <button
+        type="submit"
+        class="origen-modal__btn-continuar"
+        [disabled]="!canContinue"
+      >
+        Continuar
+      </button>
+    </form>
+  </div>
+</div>

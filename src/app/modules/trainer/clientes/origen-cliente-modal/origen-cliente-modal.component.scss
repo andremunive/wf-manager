@@ -1,0 +1,185 @@
+// Mismos estilos que medidas-modal
+.origen-modal {
+  --modal-bg: #fff;
+  --modal-text: #334155;
+  --modal-text-muted: #64748b;
+  --modal-accent: #1e293b;
+  --modal-border: #e2e8f0;
+  --modal-radius: 0.75rem;
+
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 2rem 1rem 3rem;
+  background: rgba(0, 0, 0, 0.4);
+  overflow-y: auto;
+}
+
+.origen-modal__panel {
+  position: relative;
+  width: 100%;
+  max-width: 22rem;
+  margin: auto;
+  padding: 1.5rem;
+  background: var(--modal-bg);
+  border-radius: var(--modal-radius);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.origen-modal__close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: none;
+  border-radius: 0.5rem;
+  background: transparent;
+  color: var(--modal-text-muted);
+  cursor: pointer;
+
+  &:hover {
+    background: rgba(0, 0, 0, 0.06);
+    color: var(--modal-text);
+  }
+
+  mat-icon {
+    width: 1.25rem;
+    height: 1.25rem;
+    font-size: 1.25rem;
+  }
+}
+
+.origen-modal__title {
+  margin: 0 0 1.25rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--modal-text);
+}
+
+.origen-modal__options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.origen-modal__option {
+  display: block;
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--modal-border);
+  border-radius: var(--modal-radius);
+  background: var(--modal-bg);
+  font-size: 0.9375rem;
+  color: var(--modal-text);
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+
+  &:hover {
+    background: #f8fafc;
+  }
+
+  &--selected {
+    border-color: var(--modal-accent);
+    background: rgba(99, 102, 241, 0.08);
+    color: var(--modal-accent);
+  }
+}
+
+// Sección expandible (referido por) con animación en cascada
+.origen-modal__expand {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease-out;
+}
+
+.origen-modal__expand--open {
+  max-height: 12rem;
+  transition: max-height 0.4s ease-in;
+}
+
+.origen-modal__expand-inner {
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--modal-border);
+  margin-top: 0.25rem;
+}
+
+.origen-modal__expand-label {
+  display: block;
+  margin: 0 0 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--modal-text-muted);
+}
+
+.origen-modal__input {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--modal-border);
+  border-radius: var(--modal-radius);
+  font-size: 0.9375rem;
+  color: var(--modal-text);
+  background: var(--modal-bg);
+  box-sizing: border-box;
+
+  &::placeholder {
+    color: var(--modal-text-muted);
+  }
+
+  &--cascade {
+    margin-bottom: 0.25rem;
+  }
+}
+
+.origen-modal__expand--open .origen-modal__input--cascade {
+  animation: origen-fade-in 0.3s ease-out 0.1s both;
+}
+
+@keyframes origen-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.origen-modal__error {
+  font-size: 0.8125rem;
+  color: #dc2626;
+  margin-top: 0.25rem;
+}
+
+.origen-modal__btn-continuar {
+  display: block;
+  width: 100%;
+  margin-top: 1.25rem;
+  padding: 0.75rem 1rem;
+  border: none;
+  border-radius: var(--modal-radius);
+  background: var(--modal-accent);
+  color: #fff;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, opacity 0.2s;
+
+  &:hover:not(:disabled) {
+    background: #334155;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}

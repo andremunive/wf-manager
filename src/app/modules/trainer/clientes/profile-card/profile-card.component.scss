@@ -1,0 +1,129 @@
+.profile-card {
+  --card-bg: #fff;
+  --card-text: #334155;
+  --card-text-muted: #64748b;
+  --card-border: #e2e8f0;
+  --card-radius: 0.75rem;
+  --card-activo: #16a34a;
+  --card-vencido: #dc2626;
+  --card-por-vencer: #d97706;
+
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--card-radius);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+  padding: 1rem;
+}
+
+.profile-card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.profile-card__avatar {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.profile-card__badge {
+  display: inline-block;
+  padding: 0.25rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  flex-shrink: 0;
+
+  &--activo {
+    background: rgba(22, 163, 74, 0.12);
+    color: var(--card-activo);
+  }
+
+  &--vencido {
+    background: rgba(220, 38, 38, 0.12);
+    color: var(--card-vencido);
+  }
+
+  &--por-vencer {
+    background: rgba(217, 119, 6, 0.12);
+    color: var(--card-por-vencer);
+  }
+}
+
+.profile-card__body {
+  margin-bottom: 1rem;
+}
+
+.profile-card__name {
+  margin: 0 0 0.25rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--card-text);
+  line-height: 1.3;
+}
+
+.profile-card__meta {
+  margin: 0 0 0.75rem;
+  font-size: 0.8125rem;
+  color: var(--card-text-muted);
+}
+
+.profile-card__details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+}
+
+.profile-card__detail {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8125rem;
+  color: var(--card-text-muted);
+}
+
+.profile-card__detail-icon {
+  width: 1rem;
+  height: 1rem;
+  font-size: 1rem;
+  color: var(--card-text-muted);
+}
+
+.profile-card__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--card-border);
+}
+
+.profile-card__btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.5rem;
+  padding: 0;
+  border: 1px solid var(--card-border);
+  border-radius: 0.5rem;
+  background: #f8fafc;
+  color: var(--card-text);
+  cursor: pointer;
+  transition: background 0.15s;
+
+  &:hover {
+    background: #f1f5f9;
+  }
+
+  mat-icon {
+    width: 1.25rem;
+    height: 1.25rem;
+    font-size: 1.25rem;
+  }
+}

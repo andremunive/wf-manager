@@ -1,0 +1,84 @@
+<div class="dashboard">
+  <!-- 4 cards superiores -->
+  <section class="dashboard__summary">
+    <div class="dashboard__card dashboard__card--featured">
+      <h3 class="dashboard__card-title">Clientes 6 días</h3>
+      <p class="dashboard__card-value">{{ stats.clientes6 }}</p>
+      <p class="dashboard__card-change dashboard__card-change--up">
+        <mat-icon>trending_up</mat-icon>
+        <span>{{ stats.clientes6Change }}% respecto al mes anterior</span>
+      </p>
+    </div>
+    <div class="dashboard__card">
+      <h3 class="dashboard__card-title">Clientes 3 días</h3>
+      <p class="dashboard__card-value">{{ stats.clientes3 }}</p>
+      <p class="dashboard__card-change dashboard__card-change--up">
+        <mat-icon>trending_up</mat-icon>
+        <span>{{ stats.clientes3Change }}% respecto al mes anterior</span>
+      </p>
+    </div>
+    <div class="dashboard__card">
+      <h3 class="dashboard__card-title">Clientes nuevos</h3>
+      <p class="dashboard__card-value">{{ stats.clientesNuevos }}</p>
+      <p class="dashboard__card-change dashboard__card-change--down">
+        <mat-icon>trending_down</mat-icon>
+        <span>{{ stats.clientesNuevosChange }}% respecto al mes anterior</span>
+      </p>
+    </div>
+    <div class="dashboard__card">
+      <h3 class="dashboard__card-title">Bonos</h3>
+      <p class="dashboard__card-value">{{ stats.bonos }}</p>
+      <p class="dashboard__card-change dashboard__card-change--up">
+        <mat-icon>trending_up</mat-icon>
+        <span>{{ stats.bonosChange }}% respecto al mes anterior</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- 2 cards inferiores: gráfica 60% + notificaciones 40% -->
+  <section class="dashboard__bottom">
+    <div class="dashboard__chart-card">
+      <div class="dashboard__chart-header">
+        <h3 class="dashboard__card-title">Clientes totales por mes</h3>
+        <button type="button" class="dashboard__chart-expand" aria-label="Expandir">
+          <mat-icon>open_in_new</mat-icon>
+        </button>
+      </div>
+      <div class="dashboard__chart">
+        <div class="dashboard__chart-body">
+          <div class="dashboard__chart-y">
+            <span *ngFor="let label of chartYLabels">{{ label }}</span>
+          </div>
+          <div class="dashboard__chart-bars">
+          <div
+            *ngFor="let bar of chartData; let i = index"
+            class="dashboard__chart-bar-wrap"
+          >
+            <div
+              class="dashboard__chart-bar"
+              [class.dashboard__chart-bar--highlight]="bar.highlight"
+              [style.height.%]="bar.value"
+            ></div>
+          </div>
+          </div>
+        </div>
+        <div class="dashboard__chart-x">
+          <span *ngFor="let month of chartMonths">{{ month }}</span>
+        </div>
+      </div>
+    </div>
+    <div class="dashboard__notifications-card">
+      <h3 class="dashboard__card-title">Notificaciones</h3>
+      <p class="dashboard__notifications-desc">Notas que el administrador deja para ti.</p>
+      <ul class="dashboard__notifications-list">
+        <li class="dashboard__notification-item" *ngFor="let note of placeholderNotes">
+          <span class="dashboard__notification-text">{{ note.text }}</span>
+          <span class="dashboard__notification-date">{{ note.date }}</span>
+        </li>
+      </ul>
+      <p class="dashboard__notifications-empty" *ngIf="placeholderNotes.length === 0">
+        No hay notificaciones por ahora.
+      </p>
+    </div>
+  </section>
+</div>
