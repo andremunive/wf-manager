@@ -1,0 +1,1146 @@
+<div class="registro-medidas-modal" *ngIf="isOpen" (click)="onBackdropClick()">
+  <div class="registro-medidas-modal__panel" (click)="onPanelClick($event)">
+    <button
+      type="button"
+      class="registro-medidas-modal__close"
+      aria-label="Cerrar"
+      (click)="onClose()"
+    >
+      <mat-icon>close</mat-icon>
+    </button>
+
+    <h2 class="registro-medidas-modal__title">{{ modalTitle }}</h2>
+
+    <!-- Modo AMBOS: paso 1 = general, 2-3 = corporales, 4-5 = pliegues, 6 = resultado; un solo Guardar al final -->
+    <form
+      [formGroup]="form"
+      *ngIf="mode === 'ambos'"
+      class="registro-medidas-modal__form-ambos"
+    >
+      <div class="registro-medidas-modal__step" *ngIf="currentStep === 1">
+        <h3 class="registro-medidas-modal__subtitle">General</h3>
+        <label class="registro-medidas-modal__label" for="ambos-fecha"
+          >Fecha</label
+        >
+        <input
+          id="ambos-fecha"
+          type="date"
+          class="registro-medidas-modal__input"
+          formControlName="fecha"
+        />
+        <div
+          *ngIf="form.get('fecha')?.invalid && form.get('fecha')?.touched"
+          class="registro-medidas-modal__error"
+        >
+          Ingresa la fecha
+        </div>
+        <label class="registro-medidas-modal__label" for="ambos-peso"
+          >Peso (kg)</label
+        >
+        <input
+          id="ambos-peso"
+          type="number"
+          step="0.1"
+          min="0"
+          class="registro-medidas-modal__input"
+          formControlName="peso"
+          placeholder="Ej. 70.5"
+        />
+        <div
+          *ngIf="form.get('peso')?.invalid && form.get('peso')?.touched"
+          class="registro-medidas-modal__error"
+        >
+          Ingresa el peso
+        </div>
+      </div>
+      <div class="registro-medidas-modal__step" *ngIf="currentStep === 2">
+        <h3 class="registro-medidas-modal__subtitle">Tren superior</h3>
+        <label class="registro-medidas-modal__label" for="ambos-pecho"
+          >Pecho (cm)</label
+        >
+        <input
+          id="ambos-pecho"
+          type="number"
+          step="0.1"
+          min="0"
+          class="registro-medidas-modal__input"
+          formControlName="pecho"
+          placeholder="cm"
+        />
+        <div
+          *ngIf="form.get('pecho')?.invalid && form.get('pecho')?.touched"
+          class="registro-medidas-modal__error"
+        >
+          Ingresa la medida
+        </div>
+        <label class="registro-medidas-modal__label" for="ambos-abdomen"
+          >Abdomen (cm)</label
+        >
+        <input
+          id="ambos-abdomen"
+          type="number"
+          step="0.1"
+          min="0"
+          class="registro-medidas-modal__input"
+          formControlName="abdomen"
+          placeholder="cm"
+        />
+        <div
+          *ngIf="form.get('abdomen')?.invalid && form.get('abdomen')?.touched"
+          class="registro-medidas-modal__error"
+        >
+          Ingresa la medida
+        </div>
+        <label class="registro-medidas-modal__label" for="ambos-brazo-izq"
+          >Brazo izquierdo (cm)</label
+        >
+        <input
+          id="ambos-brazo-izq"
+          type="number"
+          step="0.1"
+          min="0"
+          class="registro-medidas-modal__input"
+          formControlName="brazo_izquierdo"
+          placeholder="cm"
+        />
+        <div
+          *ngIf="
+            form.get('brazo_izquierdo')?.invalid &&
+            form.get('brazo_izquierdo')?.touched
+          "
+          class="registro-medidas-modal__error"
+        >
+          Ingresa la medida
+        </div>
+        <label class="registro-medidas-modal__label" for="ambos-brazo-der"
+          >Brazo derecho (cm)</label
+        >
+        <input
+          id="ambos-brazo-der"
+          type="number"
+          step="0.1"
+          min="0"
+          class="registro-medidas-modal__input"
+          formControlName="brazo_derecho"
+          placeholder="cm"
+        />
+        <div
+          *ngIf="
+            form.get('brazo_derecho')?.invalid &&
+            form.get('brazo_derecho')?.touched
+          "
+          class="registro-medidas-modal__error"
+        >
+          Ingresa la medida
+        </div>
+      </div>
+      <div class="registro-medidas-modal__step" *ngIf="currentStep === 3">
+        <h3 class="registro-medidas-modal__subtitle">Tren inferior</h3>
+        <label class="registro-medidas-modal__label" for="ambos-gluteos"
+          >Glúteos (cm)</label
+        >
+        <input
+          id="ambos-gluteos"
+          type="number"
+          step="0.1"
+          min="0"
+          class="registro-medidas-modal__input"
+          formControlName="gluteos"
+          placeholder="cm"
+        />
+        <div
+          *ngIf="form.get('gluteos')?.invalid && form.get('gluteos')?.touched"
+          class="registro-medidas-modal__error"
+        >
+          Ingresa la medida
+        </div>
+        <label class="registro-medidas-modal__label" for="ambos-muslo-izq"
+          >Muslo izquierdo (cm)</label
+        >
+        <input
+          id="ambos-muslo-izq"
+          type="number"
+          step="0.1"
+          min="0"
+          class="registro-medidas-modal__input"
+          formControlName="muslo_izquierdo"
+          placeholder="cm"
+        />
+        <div
+          *ngIf="
+            form.get('muslo_izquierdo')?.invalid &&
+            form.get('muslo_izquierdo')?.touched
+          "
+          class="registro-medidas-modal__error"
+        >
+          Ingresa la medida
+        </div>
+        <label class="registro-medidas-modal__label" for="ambos-muslo-der"
+          >Muslo derecho (cm)</label
+        >
+        <input
+          id="ambos-muslo-der"
+          type="number"
+          step="0.1"
+          min="0"
+          class="registro-medidas-modal__input"
+          formControlName="muslo_derecho"
+          placeholder="cm"
+        />
+        <div
+          *ngIf="
+            form.get('muslo_derecho')?.invalid &&
+            form.get('muslo_derecho')?.touched
+          "
+          class="registro-medidas-modal__error"
+        >
+          Ingresa la medida
+        </div>
+        <label class="registro-medidas-modal__label" for="ambos-pant-izq"
+          >Pantorrilla izquierda (cm)</label
+        >
+        <input
+          id="ambos-pant-izq"
+          type="number"
+          step="0.1"
+          min="0"
+          class="registro-medidas-modal__input"
+          formControlName="pantorrilla_izquierda"
+          placeholder="cm"
+        />
+        <div
+          *ngIf="
+            form.get('pantorrilla_izquierda')?.invalid &&
+            form.get('pantorrilla_izquierda')?.touched
+          "
+          class="registro-medidas-modal__error"
+        >
+          Ingresa la medida
+        </div>
+        <label class="registro-medidas-modal__label" for="ambos-pant-der"
+          >Pantorrilla derecha (cm)</label
+        >
+        <input
+          id="ambos-pant-der"
+          type="number"
+          step="0.1"
+          min="0"
+          class="registro-medidas-modal__input"
+          formControlName="pantorrilla_derecha"
+          placeholder="cm"
+        />
+        <div
+          *ngIf="
+            form.get('pantorrilla_derecha')?.invalid &&
+            form.get('pantorrilla_derecha')?.touched
+          "
+          class="registro-medidas-modal__error"
+        >
+          Ingresa la medida
+        </div>
+      </div>
+      <div
+        class="registro-medidas-modal__actions"
+        *ngIf="mode === 'ambos' && currentStep >= 1 && currentStep <= 3"
+      >
+        <button
+          *ngIf="currentStep >= 2"
+          type="button"
+          class="registro-medidas-modal__btn registro-medidas-modal__btn--secondary"
+          (click)="prevStep()"
+        >
+          Anterior
+        </button>
+        <button
+          *ngIf="currentStep === 1"
+          type="button"
+          class="registro-medidas-modal__btn registro-medidas-modal__btn--primary"
+          [disabled]="!isStep1Valid"
+          (click)="nextStep()"
+        >
+          Siguiente
+        </button>
+        <button
+          *ngIf="currentStep === 2"
+          type="button"
+          class="registro-medidas-modal__btn registro-medidas-modal__btn--primary"
+          [disabled]="!isStep2Valid"
+          (click)="nextStep()"
+        >
+          Siguiente
+        </button>
+        <button
+          *ngIf="currentStep === 3"
+          type="button"
+          class="registro-medidas-modal__btn registro-medidas-modal__btn--primary"
+          [disabled]="!isStep3Valid"
+          (click)="nextStep()"
+        >
+          Siguiente
+        </button>
+      </div>
+    </form>
+
+    <form
+      [formGroup]="formGrasa"
+      *ngIf="mode === 'ambos' && currentStep >= 4"
+      class="registro-medidas-modal__form-ambos"
+    >
+      <div class="registro-medidas-modal__step" *ngIf="currentStep === 4">
+        <h3 class="registro-medidas-modal__subtitle">Pliegues (mm)</h3>
+        <label class="registro-medidas-modal__label" for="ambos-pectoral"
+          >Pectoral (mm)</label
+        >
+        <input
+          id="ambos-pectoral"
+          type="number"
+          step="0.1"
+          min="0"
+          class="registro-medidas-modal__input"
+          formControlName="pectoral"
+          placeholder="mm"
+        />
+        <div
+          *ngIf="
+            formGrasa.get('pectoral')?.invalid &&
+            formGrasa.get('pectoral')?.touched
+          "
+          class="registro-medidas-modal__error"
+        >
+          Ingresa el pliegue
+        </div>
+        <label class="registro-medidas-modal__label" for="ambos-midaxilar"
+          >Midaxilar (mm)</label
+        >
+        <input
+          id="ambos-midaxilar"
+          type="number"
+          step="0.1"
+          min="0"
+          class="registro-medidas-modal__input"
+          formControlName="midaxilar"
+          placeholder="mm"
+        />
+        <div
+          *ngIf="
+            formGrasa.get('midaxilar')?.invalid &&
+            formGrasa.get('midaxilar')?.touched
+          "
+          class="registro-medidas-modal__error"
+        >
+          Ingresa el pliegue
+        </div>
+        <label class="registro-medidas-modal__label" for="ambos-subescapular"
+          >Subescapular (mm)</label
+        >
+        <input
+          id="ambos-subescapular"
+          type="number"
+          step="0.1"
+          min="0"
+          class="registro-medidas-modal__input"
+          formControlName="subescapular"
+          placeholder="mm"
+        />
+        <div
+          *ngIf="
+            formGrasa.get('subescapular')?.invalid &&
+            formGrasa.get('subescapular')?.touched
+          "
+          class="registro-medidas-modal__error"
+        >
+          Ingresa el pliegue
+        </div>
+        <label class="registro-medidas-modal__label" for="ambos-bicipital"
+          >Bicipital (mm)</label
+        >
+        <input
+          id="ambos-bicipital"
+          type="number"
+          step="0.1"
+          min="0"
+          class="registro-medidas-modal__input"
+          formControlName="bicipital"
+          placeholder="mm"
+        />
+        <div
+          *ngIf="
+            formGrasa.get('bicipital')?.invalid &&
+            formGrasa.get('bicipital')?.touched
+          "
+          class="registro-medidas-modal__error"
+        >
+          Ingresa el pliegue
+        </div>
+        <label class="registro-medidas-modal__label" for="ambos-tricipital"
+          >Tricipital (mm)</label
+        >
+        <input
+          id="ambos-tricipital"
+          type="number"
+          step="0.1"
+          min="0"
+          class="registro-medidas-modal__input"
+          formControlName="tricipital"
+          placeholder="mm"
+        />
+        <div
+          *ngIf="
+            formGrasa.get('tricipital')?.invalid &&
+            formGrasa.get('tricipital')?.touched
+          "
+          class="registro-medidas-modal__error"
+        >
+          Ingresa el pliegue
+        </div>
+      </div>
+      <div class="registro-medidas-modal__step" *ngIf="currentStep === 5">
+        <h3 class="registro-medidas-modal__subtitle">Pliegues (mm)</h3>
+        <label class="registro-medidas-modal__label" for="ambos-suprailiaco"
+          >Suprailiaco (mm)</label
+        >
+        <input
+          id="ambos-suprailiaco"
+          type="number"
+          step="0.1"
+          min="0"
+          class="registro-medidas-modal__input"
+          formControlName="suprailiaco"
+          placeholder="mm"
+        />
+        <div
+          *ngIf="
+            formGrasa.get('suprailiaco')?.invalid &&
+            formGrasa.get('suprailiaco')?.touched
+          "
+          class="registro-medidas-modal__error"
+        >
+          Ingresa el pliegue
+        </div>
+        <label class="registro-medidas-modal__label" for="ambos-abdominal"
+          >Abdominal (mm)</label
+        >
+        <input
+          id="ambos-abdominal"
+          type="number"
+          step="0.1"
+          min="0"
+          class="registro-medidas-modal__input"
+          formControlName="abdominal"
+          placeholder="mm"
+        />
+        <div
+          *ngIf="
+            formGrasa.get('abdominal')?.invalid &&
+            formGrasa.get('abdominal')?.touched
+          "
+          class="registro-medidas-modal__error"
+        >
+          Ingresa el pliegue
+        </div>
+        <label class="registro-medidas-modal__label" for="ambos-cuadricipital"
+          >Cuadricipital (mm)</label
+        >
+        <input
+          id="ambos-cuadricipital"
+          type="number"
+          step="0.1"
+          min="0"
+          class="registro-medidas-modal__input"
+          formControlName="cuadricipital"
+          placeholder="mm"
+        />
+        <div
+          *ngIf="
+            formGrasa.get('cuadricipital')?.invalid &&
+            formGrasa.get('cuadricipital')?.touched
+          "
+          class="registro-medidas-modal__error"
+        >
+          Ingresa el pliegue
+        </div>
+        <label class="registro-medidas-modal__label" for="ambos-peroneal"
+          >Peroneal (mm)</label
+        >
+        <input
+          id="ambos-peroneal"
+          type="number"
+          step="0.1"
+          min="0"
+          class="registro-medidas-modal__input"
+          formControlName="peroneal"
+          placeholder="mm"
+        />
+        <div
+          *ngIf="
+            formGrasa.get('peroneal')?.invalid &&
+            formGrasa.get('peroneal')?.touched
+          "
+          class="registro-medidas-modal__error"
+        >
+          Ingresa el pliegue
+        </div>
+      </div>
+      <div
+        class="registro-medidas-modal__step registro-medidas-modal__step--result"
+        *ngIf="currentStep === 6"
+      >
+        <h3
+          class="registro-medidas-modal__subtitle registro-medidas-modal__result-title"
+        >
+          Tu porcentaje de grasa
+        </h3>
+        <div class="registro-medidas-modal__percent-wrap">
+          <div
+            class="registro-medidas-modal__percent-loader"
+            *ngIf="mostrandoLoaderPorcentaje"
+            aria-hidden="true"
+          ></div>
+          <p
+            class="registro-medidas-modal__percent-value"
+            *ngIf="!mostrandoLoaderPorcentaje"
+          >
+            {{ porcentajeGrasaDisplay }}%
+          </p>
+        </div>
+      </div>
+      <div
+        class="registro-medidas-modal__actions"
+        *ngIf="mode === 'ambos' && currentStep >= 4"
+      >
+        <button
+          *ngIf="currentStep >= 5"
+          type="button"
+          class="registro-medidas-modal__btn registro-medidas-modal__btn--secondary"
+          (click)="prevStep()"
+        >
+          Atrás
+        </button>
+        <button
+          *ngIf="currentStep === 4"
+          type="button"
+          class="registro-medidas-modal__btn registro-medidas-modal__btn--primary"
+          [disabled]="!isGrasaStep2Valid"
+          (click)="nextStep()"
+        >
+          Siguiente
+        </button>
+        <button
+          *ngIf="currentStep === 5"
+          type="button"
+          class="registro-medidas-modal__btn registro-medidas-modal__btn--primary"
+          [disabled]="!isGrasaStep3Valid"
+          (click)="nextStep()"
+        >
+          Siguiente
+        </button>
+        <button
+          *ngIf="currentStep === 6"
+          type="button"
+          class="registro-medidas-modal__btn registro-medidas-modal__btn--primary"
+          (click)="onSubmit()"
+        >
+          Guardar
+        </button>
+      </div>
+    </form>
+
+    <form [formGroup]="form" *ngIf="mode === 'corporales'">
+      <!-- Step 1: General -->
+      <div class="registro-medidas-modal__step" *ngIf="currentStep === 1">
+        <h3 class="registro-medidas-modal__subtitle">{{ step1Subtitle }}</h3>
+        <label class="registro-medidas-modal__label" for="reg-fecha"
+          >Fecha</label
+        >
+        <input
+          id="reg-fecha"
+          type="date"
+          class="registro-medidas-modal__input"
+          formControlName="fecha"
+        />
+        <div
+          *ngIf="form.get('fecha')?.invalid && form.get('fecha')?.touched"
+          class="registro-medidas-modal__error"
+        >
+          Ingresa la fecha
+        </div>
+
+        <label class="registro-medidas-modal__label" for="reg-peso"
+          >Peso (kg)</label
+        >
+        <input
+          id="reg-peso"
+          type="number"
+          step="0.1"
+          min="0"
+          class="registro-medidas-modal__input"
+          formControlName="peso"
+          placeholder="Ej. 70.5"
+        />
+        <div
+          *ngIf="form.get('peso')?.invalid && form.get('peso')?.touched"
+          class="registro-medidas-modal__error"
+        >
+          Ingresa el peso
+        </div>
+      </div>
+
+      <!-- Step 2: Tren superior -->
+      <div class="registro-medidas-modal__step" *ngIf="currentStep === 2">
+        <h3 class="registro-medidas-modal__subtitle">{{ step2Subtitle }}</h3>
+        <label class="registro-medidas-modal__label" for="reg-pecho"
+          >Pecho (cm)</label
+        >
+        <input
+          id="reg-pecho"
+          type="number"
+          step="0.1"
+          min="0"
+          class="registro-medidas-modal__input"
+          formControlName="pecho"
+          placeholder="cm"
+        />
+        <div
+          *ngIf="form.get('pecho')?.invalid && form.get('pecho')?.touched"
+          class="registro-medidas-modal__error"
+        >
+          Ingresa la medida
+        </div>
+
+        <label class="registro-medidas-modal__label" for="reg-abdomen"
+          >Abdomen (cm)</label
+        >
+        <input
+          id="reg-abdomen"
+          type="number"
+          step="0.1"
+          min="0"
+          class="registro-medidas-modal__input"
+          formControlName="abdomen"
+          placeholder="cm"
+        />
+        <div
+          *ngIf="form.get('abdomen')?.invalid && form.get('abdomen')?.touched"
+          class="registro-medidas-modal__error"
+        >
+          Ingresa la medida
+        </div>
+
+        <label class="registro-medidas-modal__label" for="reg-brazo-izq"
+          >Brazo izquierdo (cm)</label
+        >
+        <input
+          id="reg-brazo-izq"
+          type="number"
+          step="0.1"
+          min="0"
+          class="registro-medidas-modal__input"
+          formControlName="brazo_izquierdo"
+          placeholder="cm"
+        />
+        <div
+          *ngIf="
+            form.get('brazo_izquierdo')?.invalid &&
+            form.get('brazo_izquierdo')?.touched
+          "
+          class="registro-medidas-modal__error"
+        >
+          Ingresa la medida
+        </div>
+
+        <label class="registro-medidas-modal__label" for="reg-brazo-der"
+          >Brazo derecho (cm)</label
+        >
+        <input
+          id="reg-brazo-der"
+          type="number"
+          step="0.1"
+          min="0"
+          class="registro-medidas-modal__input"
+          formControlName="brazo_derecho"
+          placeholder="cm"
+        />
+        <div
+          *ngIf="
+            form.get('brazo_derecho')?.invalid &&
+            form.get('brazo_derecho')?.touched
+          "
+          class="registro-medidas-modal__error"
+        >
+          Ingresa la medida
+        </div>
+      </div>
+
+      <!-- Step 3: Tren inferior -->
+      <div class="registro-medidas-modal__step" *ngIf="currentStep === 3">
+        <h3 class="registro-medidas-modal__subtitle">{{ step3Subtitle }}</h3>
+        <label class="registro-medidas-modal__label" for="reg-gluteos"
+          >Glúteos (cm)</label
+        >
+        <input
+          id="reg-gluteos"
+          type="number"
+          step="0.1"
+          min="0"
+          class="registro-medidas-modal__input"
+          formControlName="gluteos"
+          placeholder="cm"
+        />
+        <div
+          *ngIf="form.get('gluteos')?.invalid && form.get('gluteos')?.touched"
+          class="registro-medidas-modal__error"
+        >
+          Ingresa la medida
+        </div>
+
+        <label class="registro-medidas-modal__label" for="reg-muslo-izq"
+          >Muslo izquierdo (cm)</label
+        >
+        <input
+          id="reg-muslo-izq"
+          type="number"
+          step="0.1"
+          min="0"
+          class="registro-medidas-modal__input"
+          formControlName="muslo_izquierdo"
+          placeholder="cm"
+        />
+        <div
+          *ngIf="
+            form.get('muslo_izquierdo')?.invalid &&
+            form.get('muslo_izquierdo')?.touched
+          "
+          class="registro-medidas-modal__error"
+        >
+          Ingresa la medida
+        </div>
+
+        <label class="registro-medidas-modal__label" for="reg-muslo-der"
+          >Muslo derecho (cm)</label
+        >
+        <input
+          id="reg-muslo-der"
+          type="number"
+          step="0.1"
+          min="0"
+          class="registro-medidas-modal__input"
+          formControlName="muslo_derecho"
+          placeholder="cm"
+        />
+        <div
+          *ngIf="
+            form.get('muslo_derecho')?.invalid &&
+            form.get('muslo_derecho')?.touched
+          "
+          class="registro-medidas-modal__error"
+        >
+          Ingresa la medida
+        </div>
+
+        <label class="registro-medidas-modal__label" for="reg-pant-izq"
+          >Pantorrilla izquierda (cm)</label
+        >
+        <input
+          id="reg-pant-izq"
+          type="number"
+          step="0.1"
+          min="0"
+          class="registro-medidas-modal__input"
+          formControlName="pantorrilla_izquierda"
+          placeholder="cm"
+        />
+        <div
+          *ngIf="
+            form.get('pantorrilla_izquierda')?.invalid &&
+            form.get('pantorrilla_izquierda')?.touched
+          "
+          class="registro-medidas-modal__error"
+        >
+          Ingresa la medida
+        </div>
+
+        <label class="registro-medidas-modal__label" for="reg-pant-der"
+          >Pantorrilla derecha (cm)</label
+        >
+        <input
+          id="reg-pant-der"
+          type="number"
+          step="0.1"
+          min="0"
+          class="registro-medidas-modal__input"
+          formControlName="pantorrilla_derecha"
+          placeholder="cm"
+        />
+        <div
+          *ngIf="
+            form.get('pantorrilla_derecha')?.invalid &&
+            form.get('pantorrilla_derecha')?.touched
+          "
+          class="registro-medidas-modal__error"
+        >
+          Ingresa la medida
+        </div>
+      </div>
+
+      <div class="registro-medidas-modal__actions">
+        <button
+          *ngIf="currentStep === 2 || currentStep === 3"
+          type="button"
+          class="registro-medidas-modal__btn registro-medidas-modal__btn--secondary"
+          (click)="prevStep()"
+        >
+          Anterior
+        </button>
+        <ng-container [ngSwitch]="currentStep">
+          <button
+            *ngSwitchCase="1"
+            type="button"
+            class="registro-medidas-modal__btn registro-medidas-modal__btn--primary"
+            [disabled]="!isStep1Valid"
+            (click)="nextStep()"
+          >
+            Siguiente
+          </button>
+          <button
+            *ngSwitchCase="2"
+            type="button"
+            class="registro-medidas-modal__btn registro-medidas-modal__btn--primary"
+            [disabled]="!isStep2Valid"
+            (click)="nextStep()"
+          >
+            Siguiente
+          </button>
+          <button
+            *ngSwitchCase="3"
+            type="button"
+            class="registro-medidas-modal__btn registro-medidas-modal__btn--primary"
+            [disabled]="!isStep3Valid"
+            (click)="onSubmit()"
+          >
+            Registrar
+          </button>
+        </ng-container>
+      </div>
+    </form>
+
+    <!-- Modo Porcentaje de grasa: 4 steps (General, pliegues 1, pliegues 2, resultado) -->
+    <form [formGroup]="formGrasa" *ngIf="mode === 'grasa'">
+      <div class="registro-medidas-modal__step" *ngIf="currentStep === 1">
+        <h3 class="registro-medidas-modal__subtitle">General</h3>
+        <label class="registro-medidas-modal__label" for="grasa-fecha"
+          >Fecha</label
+        >
+        <input
+          id="grasa-fecha"
+          type="date"
+          class="registro-medidas-modal__input"
+          formControlName="fecha"
+        />
+        <div
+          *ngIf="
+            formGrasa.get('fecha')?.invalid && formGrasa.get('fecha')?.touched
+          "
+          class="registro-medidas-modal__error"
+        >
+          Ingresa la fecha
+        </div>
+
+        <label class="registro-medidas-modal__label" for="grasa-peso"
+          >Peso (kg)</label
+        >
+        <input
+          id="grasa-peso"
+          type="number"
+          step="0.1"
+          min="0"
+          class="registro-medidas-modal__input"
+          formControlName="peso"
+          placeholder="Ej. 70.5"
+        />
+        <div
+          *ngIf="
+            formGrasa.get('peso')?.invalid && formGrasa.get('peso')?.touched
+          "
+          class="registro-medidas-modal__error"
+        >
+          Ingresa el peso
+        </div>
+      </div>
+
+      <div class="registro-medidas-modal__step" *ngIf="currentStep === 2">
+        <h3 class="registro-medidas-modal__subtitle">Pliegues (mm)</h3>
+        <label class="registro-medidas-modal__label" for="grasa-pectoral"
+          >Pectoral (mm)</label
+        >
+        <input
+          id="grasa-pectoral"
+          type="number"
+          step="0.1"
+          min="0"
+          class="registro-medidas-modal__input"
+          formControlName="pectoral"
+          placeholder="mm"
+        />
+        <div
+          *ngIf="
+            formGrasa.get('pectoral')?.invalid &&
+            formGrasa.get('pectoral')?.touched
+          "
+          class="registro-medidas-modal__error"
+        >
+          Ingresa el pliegue
+        </div>
+
+        <label class="registro-medidas-modal__label" for="grasa-midaxilar"
+          >Midaxilar (mm)</label
+        >
+        <input
+          id="grasa-midaxilar"
+          type="number"
+          step="0.1"
+          min="0"
+          class="registro-medidas-modal__input"
+          formControlName="midaxilar"
+          placeholder="mm"
+        />
+        <div
+          *ngIf="
+            formGrasa.get('midaxilar')?.invalid &&
+            formGrasa.get('midaxilar')?.touched
+          "
+          class="registro-medidas-modal__error"
+        >
+          Ingresa el pliegue
+        </div>
+
+        <label class="registro-medidas-modal__label" for="grasa-subescapular"
+          >Subescapular (mm)</label
+        >
+        <input
+          id="grasa-subescapular"
+          type="number"
+          step="0.1"
+          min="0"
+          class="registro-medidas-modal__input"
+          formControlName="subescapular"
+          placeholder="mm"
+        />
+        <div
+          *ngIf="
+            formGrasa.get('subescapular')?.invalid &&
+            formGrasa.get('subescapular')?.touched
+          "
+          class="registro-medidas-modal__error"
+        >
+          Ingresa el pliegue
+        </div>
+
+        <label class="registro-medidas-modal__label" for="grasa-bicipital"
+          >Bicipital (mm)</label
+        >
+        <input
+          id="grasa-bicipital"
+          type="number"
+          step="0.1"
+          min="0"
+          class="registro-medidas-modal__input"
+          formControlName="bicipital"
+          placeholder="mm"
+        />
+        <div
+          *ngIf="
+            formGrasa.get('bicipital')?.invalid &&
+            formGrasa.get('bicipital')?.touched
+          "
+          class="registro-medidas-modal__error"
+        >
+          Ingresa el pliegue
+        </div>
+
+        <label class="registro-medidas-modal__label" for="grasa-tricipital"
+          >Tricipital (mm)</label
+        >
+        <input
+          id="grasa-tricipital"
+          type="number"
+          step="0.1"
+          min="0"
+          class="registro-medidas-modal__input"
+          formControlName="tricipital"
+          placeholder="mm"
+        />
+        <div
+          *ngIf="
+            formGrasa.get('tricipital')?.invalid &&
+            formGrasa.get('tricipital')?.touched
+          "
+          class="registro-medidas-modal__error"
+        >
+          Ingresa el pliegue
+        </div>
+      </div>
+
+      <div class="registro-medidas-modal__step" *ngIf="currentStep === 3">
+        <h3 class="registro-medidas-modal__subtitle">Pliegues (mm)</h3>
+        <label class="registro-medidas-modal__label" for="grasa-suprailiaco"
+          >Suprailiaco (mm)</label
+        >
+        <input
+          id="grasa-suprailiaco"
+          type="number"
+          step="0.1"
+          min="0"
+          class="registro-medidas-modal__input"
+          formControlName="suprailiaco"
+          placeholder="mm"
+        />
+        <div
+          *ngIf="
+            formGrasa.get('suprailiaco')?.invalid &&
+            formGrasa.get('suprailiaco')?.touched
+          "
+          class="registro-medidas-modal__error"
+        >
+          Ingresa el pliegue
+        </div>
+
+        <label class="registro-medidas-modal__label" for="grasa-abdominal"
+          >Abdominal (mm)</label
+        >
+        <input
+          id="grasa-abdominal"
+          type="number"
+          step="0.1"
+          min="0"
+          class="registro-medidas-modal__input"
+          formControlName="abdominal"
+          placeholder="mm"
+        />
+        <div
+          *ngIf="
+            formGrasa.get('abdominal')?.invalid &&
+            formGrasa.get('abdominal')?.touched
+          "
+          class="registro-medidas-modal__error"
+        >
+          Ingresa el pliegue
+        </div>
+
+        <label class="registro-medidas-modal__label" for="grasa-cuadricipital"
+          >Cuadricipital (mm)</label
+        >
+        <input
+          id="grasa-cuadricipital"
+          type="number"
+          step="0.1"
+          min="0"
+          class="registro-medidas-modal__input"
+          formControlName="cuadricipital"
+          placeholder="mm"
+        />
+        <div
+          *ngIf="
+            formGrasa.get('cuadricipital')?.invalid &&
+            formGrasa.get('cuadricipital')?.touched
+          "
+          class="registro-medidas-modal__error"
+        >
+          Ingresa el pliegue
+        </div>
+
+        <label class="registro-medidas-modal__label" for="grasa-peroneal"
+          >Peroneal (mm)</label
+        >
+        <input
+          id="grasa-peroneal"
+          type="number"
+          step="0.1"
+          min="0"
+          class="registro-medidas-modal__input"
+          formControlName="peroneal"
+          placeholder="mm"
+        />
+        <div
+          *ngIf="
+            formGrasa.get('peroneal')?.invalid &&
+            formGrasa.get('peroneal')?.touched
+          "
+          class="registro-medidas-modal__error"
+        >
+          Ingresa el pliegue
+        </div>
+      </div>
+
+      <!-- Step 4: Tu porcentaje de grasa (resultado) -->
+      <div
+        class="registro-medidas-modal__step registro-medidas-modal__step--result"
+        *ngIf="currentStep === 4"
+      >
+        <h3
+          class="registro-medidas-modal__subtitle registro-medidas-modal__result-title"
+        >
+          Tu porcentaje de grasa
+        </h3>
+        <div class="registro-medidas-modal__percent-wrap">
+          <div
+            class="registro-medidas-modal__percent-loader"
+            *ngIf="mostrandoLoaderPorcentaje"
+            aria-hidden="true"
+          ></div>
+          <p
+            class="registro-medidas-modal__percent-value"
+            *ngIf="!mostrandoLoaderPorcentaje"
+          >
+            {{ porcentajeGrasaDisplay }}%
+          </p>
+        </div>
+      </div>
+
+      <div class="registro-medidas-modal__actions" *ngIf="mode === 'grasa'">
+        <button
+          *ngIf="currentStep >= 2"
+          type="button"
+          class="registro-medidas-modal__btn registro-medidas-modal__btn--secondary"
+          (click)="prevStep()"
+        >
+          Atrás
+        </button>
+        <button
+          *ngIf="currentStep === 1"
+          type="button"
+          class="registro-medidas-modal__btn registro-medidas-modal__btn--primary"
+          [disabled]="!isGrasaStep1Valid"
+          (click)="nextStep()"
+        >
+          Siguiente
+        </button>
+        <button
+          *ngIf="currentStep === 2"
+          type="button"
+          class="registro-medidas-modal__btn registro-medidas-modal__btn--primary"
+          [disabled]="!isGrasaStep2Valid"
+          (click)="nextStep()"
+        >
+          Siguiente
+        </button>
+        <button
+          *ngIf="currentStep === 3"
+          type="button"
+          class="registro-medidas-modal__btn registro-medidas-modal__btn--primary"
+          [disabled]="!isGrasaStep3Valid"
+          (click)="nextStep()"
+        >
+          Siguiente
+        </button>
+        <button
+          *ngIf="currentStep === 4"
+          type="button"
+          class="registro-medidas-modal__btn registro-medidas-modal__btn--primary"
+          (click)="onSubmit()"
+        >
+          Guardar
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

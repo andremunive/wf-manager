@@ -1,0 +1,71 @@
+<div class="reporte-pago-modal" *ngIf="isOpen" (click)="onBackdropClick()">
+  <div class="reporte-pago-modal__panel" (click)="onPanelClick($event)">
+    <button
+      type="button"
+      class="reporte-pago-modal__close"
+      aria-label="Cerrar"
+      (click)="onClose()"
+    >
+      <mat-icon>close</mat-icon>
+    </button>
+
+    <h2 class="reporte-pago-modal__title">{{ titulo }}</h2>
+
+    <p class="reporte-pago-modal__subtitle" *ngIf="mode === 'abono' && saldoSubtitle">
+      {{ saldoSubtitle }}
+    </p>
+
+    <div class="reporte-pago-modal__loader" *ngIf="mode === 'abono' && loadingBalance">
+      <span class="reporte-pago-modal__loader-text">Cargando...</span>
+    </div>
+
+    <div class="reporte-pago-modal__form" *ngIf="mode !== 'abono' || !loadingBalance">
+      <ng-container *ngIf="mostrarFecha">
+        <label class="reporte-pago-modal__label" for="reporte-fecha">Fecha de pago</label>
+        <input
+          id="reporte-fecha"
+          type="date"
+          class="reporte-pago-modal__input"
+          [(ngModel)]="fechaPago"
+        />
+      </ng-container>
+
+      <ng-container *ngIf="mode === 'abono'">
+        <label class="reporte-pago-modal__label" for="reporte-valor">Valor del abono</label>
+        <input
+          id="reporte-valor"
+          type="number"
+          step="0.01"
+          min="0"
+          [max]="balanceRemaining ?? null"
+          class="reporte-pago-modal__input"
+          [(ngModel)]="valorAbono"
+          placeholder="Ej. 50000"
+        />
+        <p class="reporte-pago-modal__error" *ngIf="abonoError">{{ abonoError }}</p>
+
+        <div class="reporte-pago-modal__dropdown-wrap">
+          <label class="reporte-pago-modal__label" for="reporte-metodo">Método de pago</label>
+          <select
+            id="reporte-metodo"
+            class="reporte-pago-modal__input reporte-pago-modal__select"
+            [(ngModel)]="metodoPago"
+          >
+            <option value="" disabled>Seleccione</option>
+            <option value="transferencia">Transferencia</option>
+            <option value="efectivo">Efectivo</option>
+          </select>
+        </div>
+      </ng-container>
+
+      <button
+        type="button"
+        class="reporte-pago-modal__btn"
+        [disabled]="!canRegister"
+        (click)="onRegistrar()"
+      >
+        Registrar
+      </button>
+    </div>
+  </div>
+</div>

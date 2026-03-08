@@ -39,19 +39,21 @@
       </button>
     </div>
 
-    <!-- Sección expandible: Registrar (con animación en cascada) -->
+    <!-- Sección expandible: Registrar o Historial -->
     <div
       class="medidas-modal__expand"
-      [class.medidas-modal__expand--open]="showRegistrarSection"
+      [class.medidas-modal__expand--open]="showExpandSection"
     >
-      <div class="medidas-modal__expand-inner">
-        <p class="medidas-modal__expand-label">Selecciona al menos una opción:</p>
+      <!-- Registrar: uno o ambos -->
+      <div class="medidas-modal__expand-inner" *ngIf="showRegistrarSection">
+        <p class="medidas-modal__expand-label">Selecciona uno o ambos:</p>
         <div class="medidas-modal__toggles">
           <label class="medidas-modal__toggle medidas-modal__toggle--1">
             <input
               type="checkbox"
               class="medidas-modal__toggle-input"
-              [(ngModel)]="medidasCorporales"
+              [checked]="medidasCorporales"
+              (change)="toggleMedidasCorporales()"
             />
             <span class="medidas-modal__toggle-slider"></span>
             <span class="medidas-modal__toggle-text">Medidas corporales</span>
@@ -60,7 +62,8 @@
             <input
               type="checkbox"
               class="medidas-modal__toggle-input"
-              [(ngModel)]="porcentajeGrasa"
+              [checked]="porcentajeGrasa"
+              (change)="togglePorcentajeGrasa()"
             />
             <span class="medidas-modal__toggle-slider"></span>
             <span class="medidas-modal__toggle-text">Porcentaje de grasa</span>
@@ -71,6 +74,78 @@
           class="medidas-modal__btn-continuar"
           [disabled]="!canContinue"
           (click)="onContinuar()"
+        >
+          {{ continuarLabel }}
+        </button>
+      </div>
+
+      <!-- Historial: solo una opción -->
+      <div class="medidas-modal__expand-inner" *ngIf="showHistorialSection">
+        <p class="medidas-modal__expand-label">Selecciona un tipo:</p>
+        <div class="medidas-modal__toggles">
+          <label class="medidas-modal__toggle medidas-modal__toggle--1">
+            <input
+              type="radio"
+              name="historialTipo"
+              class="medidas-modal__toggle-input"
+              [checked]="historialTipo === 'corporales'"
+              (change)="selectHistorialCorporales()"
+            />
+            <span class="medidas-modal__toggle-slider"></span>
+            <span class="medidas-modal__toggle-text">Medidas corporales</span>
+          </label>
+          <label class="medidas-modal__toggle medidas-modal__toggle--2">
+            <input
+              type="radio"
+              name="historialTipo"
+              class="medidas-modal__toggle-input"
+              [checked]="historialTipo === 'grasa'"
+              (change)="selectHistorialGrasa()"
+            />
+            <span class="medidas-modal__toggle-slider"></span>
+            <span class="medidas-modal__toggle-text">Porcentaje de grasa</span>
+          </label>
+        </div>
+        <button
+          type="button"
+          class="medidas-modal__btn-continuar"
+          (click)="onContinuarHistorial()"
+        >
+          Continuar
+        </button>
+      </div>
+
+      <!-- Comparar: solo una opción -->
+      <div class="medidas-modal__expand-inner" *ngIf="showCompararSection">
+        <p class="medidas-modal__expand-label">Selecciona un tipo para comparar:</p>
+        <div class="medidas-modal__toggles">
+          <label class="medidas-modal__toggle medidas-modal__toggle--1">
+            <input
+              type="radio"
+              name="compararTipo"
+              class="medidas-modal__toggle-input"
+              [checked]="compararTipo === 'corporales'"
+              (change)="selectCompararCorporales()"
+            />
+            <span class="medidas-modal__toggle-slider"></span>
+            <span class="medidas-modal__toggle-text">Medidas corporales</span>
+          </label>
+          <label class="medidas-modal__toggle medidas-modal__toggle--2">
+            <input
+              type="radio"
+              name="compararTipo"
+              class="medidas-modal__toggle-input"
+              [checked]="compararTipo === 'grasa'"
+              (change)="selectCompararGrasa()"
+            />
+            <span class="medidas-modal__toggle-slider"></span>
+            <span class="medidas-modal__toggle-text">Porcentaje de grasa</span>
+          </label>
+        </div>
+        <button
+          type="button"
+          class="medidas-modal__btn-continuar"
+          (click)="onContinuarComparar()"
         >
           Continuar
         </button>

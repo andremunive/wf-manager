@@ -1,0 +1,196 @@
+// Alineado con datos-cliente-modal / origen-cliente-modal
+.registro-medidas-modal {
+  --modal-bg: #fff;
+  --modal-text: #334155;
+  --modal-text-muted: #64748b;
+  --modal-accent: #1e293b;
+  --modal-border: #e2e8f0;
+  --modal-radius: 0.75rem;
+
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 2rem 1rem 3rem;
+  background: rgba(0, 0, 0, 0.4);
+  overflow-y: auto;
+}
+
+.registro-medidas-modal__panel {
+  position: relative;
+  width: 100%;
+  max-width: 22rem;
+  margin: auto;
+  padding: 1.5rem;
+  background: var(--modal-bg);
+  border-radius: var(--modal-radius);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.registro-medidas-modal__close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: none;
+  border-radius: 0.5rem;
+  background: transparent;
+  color: var(--modal-text-muted);
+  cursor: pointer;
+
+  &:hover {
+    background: rgba(0, 0, 0, 0.06);
+    color: var(--modal-text);
+  }
+
+  mat-icon {
+    width: 1.25rem;
+    height: 1.25rem;
+    font-size: 1.25rem;
+  }
+}
+
+.registro-medidas-modal__title {
+  margin: 0 0 1rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--modal-text);
+}
+
+.registro-medidas-modal__subtitle {
+  margin: 0 0 0.75rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--modal-text-muted);
+}
+
+.registro-medidas-modal__step {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.registro-medidas-modal__label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--modal-text-muted);
+}
+
+.registro-medidas-modal__input {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--modal-border);
+  border-radius: var(--modal-radius);
+  font-size: 0.9375rem;
+  color: var(--modal-text);
+  background: var(--modal-bg);
+  box-sizing: border-box;
+  transition: border-color 0.2s, box-shadow 0.2s;
+
+  &::placeholder {
+    color: var(--modal-text-muted);
+  }
+}
+
+.registro-medidas-modal__error {
+  font-size: 0.8125rem;
+  color: #dc2626;
+  margin-top: -0.25rem;
+}
+
+.registro-medidas-modal__actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.registro-medidas-modal__btn {
+  flex: 1;
+  min-width: 0;
+  padding: 0.75rem 1rem;
+  border: none;
+  border-radius: var(--modal-radius);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, opacity 0.2s;
+
+  &--primary {
+    background: var(--modal-accent);
+    color: #fff;
+
+    &:hover:not(:disabled) {
+      background: #334155;
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+
+  &--secondary {
+    background: var(--modal-border);
+    color: var(--modal-text);
+
+    &:hover {
+      background: #cbd5e1;
+    }
+  }
+}
+
+.registro-medidas-modal__placeholder {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--modal-text-muted);
+}
+
+// Step 4 porcentaje de grasa: título + valor grande
+.registro-medidas-modal__step--result {
+  align-items: center;
+  text-align: center;
+  padding: 1rem 0;
+}
+
+.registro-medidas-modal__result-title {
+  margin: 0 0 1rem;
+}
+
+.registro-medidas-modal__percent-wrap {
+  min-height: 3.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.registro-medidas-modal__percent-loader {
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 3px solid var(--modal-border);
+  border-top-color: var(--modal-accent);
+  border-radius: 50%;
+  animation: registro-medidas-spin 0.8s linear infinite;
+}
+
+@keyframes registro-medidas-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.registro-medidas-modal__percent-value {
+  margin: 0;
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--modal-accent);
+  line-height: 1.2;
+}

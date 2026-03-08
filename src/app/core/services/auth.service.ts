@@ -26,11 +26,17 @@ export class AuthService {
   private sessionSubject = new BehaviorSubject<Session | null>(null);
   session$ = this.sessionSubject.asObservable();
 
+  /**
+   * Promesa que se resuelve cuando la sesión inicial (getSession) ha terminado de cargar.
+   * El guard debe esperar a esto antes de comprobar isAuthenticated() para no redirigir al login en recargas.
+   */
+  private sessionReadyPromise: Promise<void>;
+
   constructor(
     private supabaseService: SupabaseService,
     private router: Router,
   ) {
-    this.supabase.auth
+    this.sessionReadyPromise = this.supabase.auth
       .getSession()
       .then((result) => {
         const session = result?.data?.session ?? null;
@@ -42,6 +48,11 @@ export class AuthService {
     this.supabase.auth.onAuthStateChange((_event, session) => {
       this.sessionSubject.next(session ?? null);
     });
+  }
+
+  /** Espera a que la sesión inicial esté cargada (para usar en guards). */
+  whenSessionReady(): Promise<void> {
+    return this.sessionReadyPromise;
   }
 
   get currentUser(): User | null {

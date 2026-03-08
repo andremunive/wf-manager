@@ -2,47 +2,64 @@
   <header class="clientes__header">
     <h1 class="clientes__title">Clientes</h1>
     <div class="clientes__metrics">
-      <div class="clientes__metric">
-        <span class="clientes__metric-label"
-          >Activos ({{ metrics.activos.count }})</span
-        >
-        <div class="clientes__metric-bar">
-          <div
-            class="clientes__metric-fill clientes__metric-fill--green"
-            [style.width.%]="metrics.activos.percent"
-          ></div>
+      <ng-container *ngIf="!loadingClientes">
+        <div class="clientes__metric">
+          <span class="clientes__metric-label"
+            >Activos ({{ metrics.activos.count }})</span
+          >
+          <div class="clientes__metric-bar">
+            <div
+              class="clientes__metric-fill clientes__metric-fill--green"
+              [style.width.%]="metrics.activos.percent"
+            ></div>
+          </div>
+          <span class="clientes__metric-value clientes__metric-value--green"
+            >{{ metrics.activos.percent }}%</span
+          >
         </div>
-        <span class="clientes__metric-value clientes__metric-value--green"
-          >{{ metrics.activos.percent }}%</span
-        >
-      </div>
-      <div class="clientes__metric">
-        <span class="clientes__metric-label"
-          >Pendientes ({{ metrics.pendientes.count }})</span
-        >
-        <div class="clientes__metric-bar">
-          <div
-            class="clientes__metric-fill clientes__metric-fill--yellow"
-            [style.width.%]="metrics.pendientes.percent"
-          ></div>
+        <div class="clientes__metric">
+          <span class="clientes__metric-label"
+            >Pendientes ({{ metrics.pendientes.count }})</span
+          >
+          <div class="clientes__metric-bar">
+            <div
+              class="clientes__metric-fill clientes__metric-fill--yellow"
+              [style.width.%]="metrics.pendientes.percent"
+            ></div>
+          </div>
+          <span class="clientes__metric-value clientes__metric-value--yellow"
+            >{{ metrics.pendientes.percent }}%</span
+          >
         </div>
-        <span class="clientes__metric-value clientes__metric-value--yellow"
-          >{{ metrics.pendientes.percent }}%</span
-        >
-      </div>
-      <div class="clientes__metric">
-        <span class="clientes__metric-label"
-          >Retirados ({{ metrics.retirados.count }})</span
-        >
-        <div class="clientes__metric-bar">
-          <div
-            class="clientes__metric-fill clientes__metric-fill--red"
-            [style.width.%]="metrics.retirados.percent"
-          ></div>
+        <div class="clientes__metric">
+          <span class="clientes__metric-label"
+            >Retirados ({{ metrics.retirados.count }})</span
+          >
+          <div class="clientes__metric-bar">
+            <div
+              class="clientes__metric-fill clientes__metric-fill--red"
+              [style.width.%]="metrics.retirados.percent"
+            ></div>
+          </div>
+          <span class="clientes__metric-value clientes__metric-value--red"
+            >{{ metrics.retirados.percent }}%</span
+          >
         </div>
-        <span class="clientes__metric-value clientes__metric-value--red"
-          >{{ metrics.retirados.percent }}%</span
-        >
+      </ng-container>
+      <div class="clientes__metrics-skeleton" *ngIf="loadingClientes">
+        <div class="clientes__metric" *ngFor="let _ of skeletonMetricItems">
+          <span
+            class="clientes__skeleton clientes__skeleton-metric-label"
+          ></span>
+          <div class="clientes__metric-bar">
+            <span
+              class="clientes__skeleton clientes__skeleton-metric-bar"
+            ></span>
+          </div>
+          <span
+            class="clientes__skeleton clientes__skeleton-metric-value"
+          ></span>
+        </div>
       </div>
     </div>
   </header>
@@ -99,40 +116,53 @@
         </div>
         <div class="clientes__filter-menu" *ngIf="estadoOpen">
           <button
+            *ngFor="let e of estadoOptions"
             type="button"
             class="clientes__filter-menu-item"
-            (click)="selectEstado(null)"
+            (click)="selectEstado(e)"
           >
-            Todos
+            {{ e === null ? 'Todos' : e }}
           </button>
+        </div>
+      </div>
+      <div class="clientes__filter-dropdown-wrap" *ngIf="canShowTrainerFilter">
+        <div
+          class="clientes__filter-box"
+          (click)="toggleTrainer($event)"
+          role="button"
+          tabindex="0"
+        >
+          <span class="clientes__filter-box-text">{{
+            selectedTrainerName ?? "Entrenador"
+          }}</span>
+          <mat-icon class="clientes__filter-box-icon">arrow_drop_down</mat-icon>
+        </div>
+        <div class="clientes__filter-menu" *ngIf="trainerOpen">
           <button
+            *ngIf="loadingTrainers"
             type="button"
-            class="clientes__filter-menu-item"
-            (click)="selectEstado('Activo')"
+            class="clientes__filter-menu-item clientes__filter-menu-item--disabled"
+            disabled
           >
-            Activo
+            Cargando...
           </button>
-          <button
-            type="button"
-            class="clientes__filter-menu-item"
-            (click)="selectEstado('Por vencer')"
-          >
-            Por vencer
-          </button>
-          <button
-            type="button"
-            class="clientes__filter-menu-item"
-            (click)="selectEstado('Vence hoy')"
-          >
-            Vence hoy
-          </button>
-          <button
-            type="button"
-            class="clientes__filter-menu-item"
-            (click)="selectEstado('Vencido')"
-          >
-            Vencido
-          </button>
+          <ng-container *ngIf="!loadingTrainers">
+            <button
+              type="button"
+              class="clientes__filter-menu-item"
+              (click)="selectTrainer(null, null)"
+            >
+              Todos
+            </button>
+            <button
+              type="button"
+              class="clientes__filter-menu-item"
+              *ngFor="let t of trainers"
+              (click)="selectTrainer(t.id, t.full_name)"
+            >
+              {{ t.full_name }}
+            </button>
+          </ng-container>
         </div>
       </div>
       <div class="clientes__filter-date-range clientes__filter-dropdown-wrap">
@@ -190,6 +220,7 @@
     </div>
     <div class="clientes__toolbar-actions">
       <button
+        *ngIf="canAddClient"
         type="button"
         class="clientes__btn clientes__btn--icon"
         aria-label="Añadir"
@@ -198,9 +229,14 @@
         <mat-icon>add</mat-icon>
         <span>Agregar cliente</span>
       </button>
-      <button type="button" class="clientes__btn clientes__btn--secondary">
-        <mat-icon>file_download</mat-icon>
-        <span>Exportar</span>
+      <button
+        *ngIf="hasActiveFilters"
+        type="button"
+        class="clientes__btn clientes__btn--secondary"
+        (click)="clearAllFilters()"
+      >
+        <mat-icon>filter_alt_off</mat-icon>
+        <span>Eliminar filtros</span>
       </button>
     </div>
   </div>
@@ -249,7 +285,10 @@
         [estado]="cliente.estado"
         [fechaVencimiento]="cliente.fechaVencimiento"
         [plan]="cliente.plan"
-        (medidasClick)="openMedidasModal()"
+        [showPago]="canShowTrainerFilter"
+        (medidasClick)="openMedidasModal(cliente)"
+        (editarClick)="openEditarModal(cliente)"
+        (pagoClick)="onPagoFromCard(cliente)"
       />
     </ng-container>
   </div>
@@ -321,10 +360,12 @@
               <span
                 class="clientes__badge"
                 [class.clientes__badge--activo]="cliente.estado === 'Activo'"
+                [class.clientes__badge--pendiente]="cliente.estado === 'Pendiente'"
+                [class.clientes__badge--por-vencer]="cliente.estado === 'Por vencer'"
+                [class.clientes__badge--vence-hoy]="cliente.estado === 'Vence hoy'"
                 [class.clientes__badge--vencido]="cliente.estado === 'Vencido'"
-                [class.clientes__badge--por-vencer]="
-                  cliente.estado === 'Por vencer'
-                "
+                [class.clientes__badge--inactivo]="cliente.estado === 'Inactivo'"
+                [class.clientes__badge--pago-parcial]="cliente.estado === 'Pago parcial'"
               >
                 {{ cliente.estado }}
               </span>
@@ -415,7 +456,40 @@
 
   <app-medidas-modal
     [isOpen]="medidasModalOpen"
+    [openWithOption]="medidasModalOpenWithOption"
     (close)="closeMedidasModal()"
+    (registrarMedidas)="onRegistrarMedidas($event)"
+    (verHistorial)="onVerHistorial($event)"
+    (compararMedidas)="onCompararMedidas($event)"
+  />
+
+  <app-comparar-medidas-modal
+    [isOpen]="compararModalOpen"
+    [tipo]="compararTipo"
+    [clientId]="clienteParaMedidas?.client_id ?? null"
+    (close)="closeCompararModal()"
+    (backToMenu)="onBackToMenuFromComparar()"
+    (comparar)="onComparar($event)"
+  />
+
+  <app-historial-medidas-modal
+    [isOpen]="historialModalOpen"
+    [tipo]="historialTipo"
+    [clientId]="clienteParaMedidas?.client_id ?? null"
+    (close)="closeHistorialModal()"
+    (backToMenu)="onBackToMenuFromHistorial()"
+  />
+
+  <app-registro-medidas-modal
+    [isOpen]="registroMedidasModalOpen"
+    [mode]="registroMedidasTipo ?? 'corporales'"
+    [clientId]="clienteParaMedidas?.client_id ?? null"
+    [clientFechaNacimiento]="clienteParaMedidas?.fechaNacimiento ?? null"
+    [clientGenero]="clienteParaMedidas?.genero ?? null"
+    (close)="closeRegistroMedidasModal()"
+    (registered)="onMedidasCorporalesGuardadas($event)"
+    (registeredGrasa)="onPorcentajeGrasaGuardado($event)"
+    (registeredAmbos)="onMedidasAmbosGuardadas($event)"
   />
 
   <app-origen-cliente-modal
@@ -431,5 +505,29 @@
     (close)="closeDatosClienteModal()"
     (registered)="onClienteRegistrado()"
     (saved)="onClienteGuardado($event)"
+  />
+
+  <app-pago-modal
+    [isOpen]="pagoModalOpen"
+    (close)="closePagoModal()"
+    (marcarPendiente)="onMarcarPendienteClick()"
+    (registrarAbono)="onRegistrarAbonoClick()"
+    (registrarPago)="onRegistrarPagoClick()"
+    (finalizarUsuario)="closePagoModal()"
+  />
+
+  <app-registrar-pago-modal
+    [isOpen]="registrarPagoModalOpen"
+    [clientId]="clienteParaPago?.client_id ?? null"
+    (close)="closeRegistrarPagoModal()"
+    (registered)="onRegistrarPagoRegistered()"
+  />
+
+  <app-reporte-pago-modal
+    [isOpen]="reportePagoModalOpen"
+    [mode]="reportePagoMode"
+    [clientId]="clienteParaPago?.client_id ?? null"
+    (close)="closeReportePagoModal()"
+    (registrar)="onReportePagoRegistrar($event)"
   />
 </div>

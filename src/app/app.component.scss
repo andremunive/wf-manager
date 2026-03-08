@@ -5,6 +5,19 @@
   min-height: 100dvh;
 }
 
+/* En login: altura fija al viewport y sin scroll */
+.app-layout--auth {
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.app-layout--auth .app-main {
+  padding: 0;
+  overflow: hidden;
+  min-height: 0;
+}
+
 .app-main {
   position: relative;
   z-index: 0;

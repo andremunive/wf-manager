@@ -1,7 +1,7 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { HomeComponent } from './home/home.component';
-import { ClientesComponent } from './clientes/clientes.component';
+import { ClientesComponent } from '../trainer/clientes/clientes.component';
 import { AgendaComponent } from './agenda/agenda.component';
 import { DocumentosComponent } from './documentos/documentos.component';
 

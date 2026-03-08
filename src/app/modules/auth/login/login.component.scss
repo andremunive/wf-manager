@@ -1,7 +1,15 @@
-// Mobile-first login
+// El host debe ocupar el 100% del app-main para que la cadena de altura funcione
+:host {
+  display: block;
+  height: 100%;
+  overflow: hidden;
+}
+
+// Mobile-first login — sin scroll: llena el host (viewport)
 .login-page {
-  min-height: 100vh;
-  min-height: 100dvh;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;

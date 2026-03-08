@@ -1,0 +1,126 @@
+<div class="comparar-medidas-modal" *ngIf="isOpen" (click)="onBackdropClick()">
+  <div
+    class="comparar-medidas-modal__panel"
+    [class.comparar-medidas-modal__panel--result]="showingResult"
+    (click)="onPanelClick($event)"
+  >
+    <button
+      type="button"
+      class="comparar-medidas-modal__close"
+      aria-label="Cerrar"
+      (click)="onClose()"
+    >
+      <mat-icon>close</mat-icon>
+    </button>
+
+    <!-- Vista: selección de 2 medidas -->
+    <ng-container *ngIf="!showingResult">
+      <h2 class="comparar-medidas-modal__title">{{ modalTitle }}</h2>
+      <p class="comparar-medidas-modal__hint">Selecciona dos medidas para comparar</p>
+      <button
+        type="button"
+        class="comparar-medidas-modal__back"
+        (click)="onBackToMenu()"
+        aria-label="Volver al menú"
+      >
+        <mat-icon>arrow_back</mat-icon>
+        Menú de medidas
+      </button>
+      <p class="comparar-medidas-modal__empty" *ngIf="loading">Cargando...</p>
+      <p class="comparar-medidas-modal__error" *ngIf="error">{{ error }}</p>
+      <p class="comparar-medidas-modal__empty" *ngIf="isEmptyList">
+        No hay medidas registradas
+      </p>
+      <div class="comparar-medidas-modal__list-wrap" *ngIf="!loading && !error && list.length">
+        <button
+          type="button"
+          class="comparar-medidas-modal__pill"
+          [class.comparar-medidas-modal__pill--selected]="isSelected(item)"
+          *ngFor="let item of list"
+          (click)="toggleItem(item)"
+        >
+          <span class="comparar-medidas-modal__pill-date">{{ formatDate(item.measured_at) }}</span>
+          <span
+            class="comparar-medidas-modal__pill-badge"
+            *ngIf="getSelectionIndex(item) !== null"
+          >
+            {{ getSelectionIndex(item) }}
+          </span>
+        </button>
+      </div>
+      <button
+        type="button"
+        class="comparar-medidas-modal__btn-compare"
+        *ngIf="canCompare"
+        (click)="onComparar()"
+      >
+        Comparar
+      </button>
+    </ng-container>
+
+    <!-- Vista: resultado de comparación (4 columnas) -->
+    <ng-container *ngIf="showingResult">
+      <h2 class="comparar-medidas-modal__title">Comparación de medidas</h2>
+      <button
+        type="button"
+        class="comparar-medidas-modal__back"
+        (click)="onBackFromResult()"
+        aria-label="Volver a selección"
+      >
+        <mat-icon>arrow_back</mat-icon>
+        Elegir otras medidas
+      </button>
+      <div class="comparar-medidas-modal__table-wrap">
+        <table class="comparar-medidas-modal__table">
+          <thead>
+            <tr>
+              <th class="comparar-medidas-modal__th comparar-medidas-modal__th--name">Medida</th>
+              <th class="comparar-medidas-modal__th">{{ oldestDateLabel }}</th>
+              <th class="comparar-medidas-modal__th">{{ newestDateLabel }}</th>
+              <th class="comparar-medidas-modal__th comparar-medidas-modal__th--icon"></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr
+              *ngFor="let row of comparisonRows"
+              class="comparar-medidas-modal__row"
+            >
+              <td class="comparar-medidas-modal__td comparar-medidas-modal__td--name">
+                {{ row.label }}
+              </td>
+              <td class="comparar-medidas-modal__td comparar-medidas-modal__td--value">
+                {{ formatValue(row.valueOld) }}
+              </td>
+              <td class="comparar-medidas-modal__td comparar-medidas-modal__td--value">
+                {{ formatValue(row.valueNew) }}
+              </td>
+              <td class="comparar-medidas-modal__td comparar-medidas-modal__td--icon">
+                <span
+                  *ngIf="row.trend === 'up'"
+                  class="comparar-medidas-modal__icon comparar-medidas-modal__icon--up"
+                  aria-label="Subió"
+                >
+                  <mat-icon>trending_up</mat-icon>
+                </span>
+                <span
+                  *ngIf="row.trend === 'down'"
+                  class="comparar-medidas-modal__icon comparar-medidas-modal__icon--down"
+                  aria-label="Bajó"
+                >
+                  <mat-icon>trending_down</mat-icon>
+                </span>
+                <span
+                  *ngIf="row.trend === 'equal'"
+                  class="comparar-medidas-modal__icon comparar-medidas-modal__icon--equal"
+                  aria-label="Igual"
+                >
+                  <span class="comparar-medidas-modal__equal">=</span>
+                </span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </ng-container>
+  </div>
+</div>

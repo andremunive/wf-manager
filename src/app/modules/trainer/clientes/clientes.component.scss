@@ -46,6 +46,31 @@
   align-items: center;
 }
 
+.clientes__metrics-skeleton {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.5rem;
+  align-items: center;
+}
+
+.clientes__skeleton-metric-label {
+  width: 6rem;
+  height: 0.875rem;
+}
+
+.clientes__skeleton-metric-bar {
+  display: block;
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  min-width: 4rem;
+}
+
+.clientes__skeleton-metric-value {
+  width: 2.25rem;
+  height: 0.875rem;
+}
+
 .clientes__metric {
   display: flex;
   align-items: center;
@@ -206,6 +231,9 @@
   flex: 1;
   min-width: 0;
   text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .clientes__filter-box-icon {
@@ -518,6 +546,26 @@
   &--por-vencer {
     background: rgba(217, 119, 6, 0.12);
     color: var(--clientes-por-vencer);
+  }
+
+  &--vence-hoy {
+    background: rgba(217, 119, 6, 0.18);
+    color: var(--clientes-por-vencer, #b45309);
+  }
+
+  &--pendiente {
+    background: rgba(99, 102, 241, 0.12);
+    color: #4f46e5;
+  }
+
+  &--inactivo {
+    background: rgba(100, 116, 139, 0.15);
+    color: #64748b;
+  }
+
+  &--pago-parcial {
+    background: rgba(234, 179, 8, 0.15);
+    color: #a16207;
   }
 }
 

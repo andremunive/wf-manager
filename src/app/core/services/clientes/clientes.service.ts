@@ -1,9 +1,18 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { from, Observable } from 'rxjs';
+import { map } from 'rxjs/operators';
 import { AuthService } from '../auth.service';
+import { SupabaseService } from '../supabase.service';
 import { environment } from '../../../../environments/environment';
-import { ListClientsResponse } from '../../interfaces/client.interface';
+import {
+  BodyMeasurementRow,
+  ClientStatusPercentagesResponse,
+  FatMeasurementRow,
+  ListClientsResponse,
+  MedidasCorporalesPayload,
+  PorcentajeGrasaPayload,
+} from '../../interfaces/client.interface';
 
 export interface ListClientsFilters {
   name?: string;
@@ -11,6 +20,7 @@ export interface ListClientsFilters {
   estado?: string;
   paid_from?: string;
   paid_to?: string;
+  trainer_id?: string;
 }
 
 /** Origen del cliente (paso 1 del flujo agregar) */
@@ -75,10 +85,12 @@ export interface UpdateClientPayload {
 })
 export class ClientesService {
   private readonly baseUrl = `${environment.supabase.url}/functions/v1`;
+  private readonly restUrl = `${environment.supabase.url}/rest/v1`;
 
   constructor(
     private http: HttpClient,
     private authService: AuthService,
+    private supabase: SupabaseService,
   ) {}
 
   /**
@@ -108,11 +120,66 @@ export class ClientesService {
     if (filters?.estado) params['estado'] = filters.estado;
     if (filters?.paid_from) params['paid_from'] = filters.paid_from;
     if (filters?.paid_to) params['paid_to'] = filters.paid_to;
+    if (filters?.trainer_id) params['trainer_id'] = filters.trainer_id;
     const headers = {
       apikey: environment.supabase.anonKey,
       Authorization: `Bearer ${token}`,
     };
     return this.http.get<ListClientsResponse>(url, { params, headers });
+  }
+
+  /**
+   * Lista de planes (tabla plans). Usado para el modal Registrar pago.
+   */
+  getPlans(): Observable<{ id: string; name: string }[]> {
+    const promise = this.supabase
+      .getClient()
+      .from('plans')
+      .select('id, name');
+    return from(promise).pipe(
+      map((res) => {
+        if (res.error) throw res.error;
+        return (res.data ?? []) as { id: string; name: string }[];
+      }),
+    );
+  }
+
+  /**
+   * Lista de entrenadores (tabla profiles con role = 'trainer').
+   * Usado para el filtro por entrenador en la vista admin.
+   */
+  getTrainers(): Observable<{ id: string; full_name: string }[]> {
+    const promise = this.supabase
+      .getClient()
+      .from('profiles')
+      .select('id, full_name')
+      .eq('role', 'trainer');
+    return from(promise).pipe(
+      map((res) => {
+        if (res.error) throw res.error;
+        return (res.data ?? []) as { id: string; full_name: string }[];
+      }),
+    );
+  }
+
+  /**
+   * Porcentajes por estado de clientes (Edge Function client-status-percentages).
+   * Requiere usuario autenticado (Bearer token).
+   */
+  getClientStatusPercentages(): Observable<ClientStatusPercentagesResponse> {
+    const session = this.authService.currentSession;
+    const token = session?.access_token;
+    if (!token) {
+      return new Observable((subscriber) =>
+        subscriber.error(new Error('No hay sesión activa')),
+      );
+    }
+    const url = `${this.baseUrl}/client-status-percentages`;
+    const headers = {
+      apikey: environment.supabase.anonKey,
+      Authorization: `Bearer ${token}`,
+    };
+    return this.http.get<ClientStatusPercentagesResponse>(url, { headers });
   }
 
   /**
@@ -188,5 +255,87 @@ export class ClientesService {
       body['subscription'] = payload.subscription;
     }
     return this.http.post<unknown>(url, body, { headers });
+  }
+
+  /**
+   * Guarda medidas corporales (POST rest/v1/body_measurements).
+   * Requiere usuario autenticado (Bearer token).
+   */
+  saveMedidasCorporales(payload: MedidasCorporalesPayload): Observable<unknown> {
+    const session = this.authService.currentSession;
+    const token = session?.access_token;
+    if (!token) {
+      return new Observable((subscriber) =>
+        subscriber.error(new Error('No hay sesión activa')),
+      );
+    }
+    const url = `${this.restUrl}/body_measurements`;
+    const headers = {
+      apikey: environment.supabase.anonKey,
+      Authorization: `Bearer ${token}`,
+      'Content-Type': 'application/json',
+    };
+    return this.http.post<unknown>(url, payload, { headers });
+  }
+
+  /**
+   * Guarda porcentaje de grasa (POST rest/v1/fat_measurements).
+   * Incluye pliegues en mm y body_fat_percent (calculado). Requiere usuario autenticado.
+   */
+  savePorcentajeGrasa(payload: PorcentajeGrasaPayload): Observable<unknown> {
+    const session = this.authService.currentSession;
+    const token = session?.access_token;
+    if (!token) {
+      return new Observable((subscriber) =>
+        subscriber.error(new Error('No hay sesión activa')),
+      );
+    }
+    const url = `${this.restUrl}/fat_measurements`;
+    const headers = {
+      apikey: environment.supabase.anonKey,
+      Authorization: `Bearer ${token}`,
+      'Content-Type': 'application/json',
+    };
+    return this.http.post<unknown>(url, payload, { headers });
+  }
+
+  /**
+   * Últimas 5 medidas corporales del cliente (Supabase directo).
+   * Orden: más reciente primero.
+   */
+  getHistorialBodyMeasurements(clientId: string): Observable<BodyMeasurementRow[]> {
+    const promise = this.supabase
+      .getClient()
+      .from('body_measurements')
+      .select('*')
+      .eq('client_id', clientId)
+      .order('measured_at', { ascending: false })
+      .limit(5);
+    return from(promise).pipe(
+      map((res) => {
+        if (res.error) throw res.error;
+        return (res.data ?? []) as BodyMeasurementRow[];
+      }),
+    );
+  }
+
+  /**
+   * Últimas 5 mediciones de porcentaje de grasa del cliente (Supabase directo).
+   * Orden: más reciente primero.
+   */
+  getHistorialFatMeasurements(clientId: string): Observable<FatMeasurementRow[]> {
+    const promise = this.supabase
+      .getClient()
+      .from('fat_measurements')
+      .select('*')
+      .eq('client_id', clientId)
+      .order('measured_at', { ascending: false })
+      .limit(5);
+    return from(promise).pipe(
+      map((res) => {
+        if (res.error) throw res.error;
+        return (res.data ?? []) as FatMeasurementRow[];
+      }),
+    );
   }
 }

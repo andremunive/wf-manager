@@ -9,15 +9,17 @@ import { filter } from 'rxjs/operators';
 })
 export class AppComponent {
   showNavbar = false;
+  isAuthRoute = false;
 
   constructor(private router: Router) {
-    this.updateNavbarVisibility(this.router.url);
+    this.updateLayoutByRoute(this.router.url);
     this.router.events
       .pipe(filter((e): e is NavigationEnd => e instanceof NavigationEnd))
-      .subscribe(e => this.updateNavbarVisibility(e.url));
+      .subscribe(e => this.updateLayoutByRoute(e.url));
   }
 
-  private updateNavbarVisibility(url: string): void {
+  private updateLayoutByRoute(url: string): void {
     this.showNavbar = url.startsWith('/admin') || url.startsWith('/trainer');
+    this.isAuthRoute = url.startsWith('/auth');
   }
 }

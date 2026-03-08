@@ -8,8 +8,12 @@
     <span
       class="profile-card__badge"
       [class.profile-card__badge--activo]="estado === 'Activo'"
+      [class.profile-card__badge--pendiente]="estado === 'Pendiente'"
+      [class.profile-card__badge--por-vencer]="estado === 'Por vencer'"
+      [class.profile-card__badge--vence-hoy]="estado === 'Vence hoy'"
       [class.profile-card__badge--vencido]="estado === 'Vencido'"
-      [class.profile-card__badge--por-vencer]="estado === 'Por vencer' || estado === 'Vence hoy'"
+      [class.profile-card__badge--inactivo]="estado === 'Inactivo'"
+      [class.profile-card__badge--pago-parcial]="estado === 'Pago parcial'"
     >
       {{ estado }}
     </span>
@@ -32,10 +36,16 @@
     <button type="button" class="profile-card__btn" aria-label="Medidas" (click)="medidasClick.emit()">
       <mat-icon>straighten</mat-icon>
     </button>
-    <button type="button" class="profile-card__btn" aria-label="Ver">
-      <mat-icon>visibility</mat-icon>
+    <button type="button" class="profile-card__btn" aria-label="Editar" (click)="editarClick.emit()">
+      <mat-icon>edit</mat-icon>
     </button>
-    <button type="button" class="profile-card__btn" aria-label="Pago">
+    <button
+      *ngIf="showPago"
+      type="button"
+      class="profile-card__btn"
+      aria-label="Pago"
+      (click)="pagoClick.emit()"
+    >
       <mat-icon>attach_money</mat-icon>
     </button>
   </footer>

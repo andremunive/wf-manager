@@ -1,0 +1,70 @@
+<div class="historial-medidas-modal" *ngIf="isOpen" (click)="onBackdropClick()">
+  <div class="historial-medidas-modal__panel" (click)="onPanelClick($event)">
+    <button
+      type="button"
+      class="historial-medidas-modal__close"
+      aria-label="Cerrar"
+      (click)="onClose()"
+    >
+      <mat-icon>close</mat-icon>
+    </button>
+
+    <h2 class="historial-medidas-modal__title">{{ modalTitle }}</h2>
+
+    <!-- Vista lista: fechas como pastillas -->
+    <div
+      class="historial-medidas-modal__list-wrap"
+      *ngIf="view === 'list'"
+      [class.historial-medidas-modal__list-wrap--zoom-out]="listZoomOut"
+    >
+      <button
+        type="button"
+        class="historial-medidas-modal__back"
+        (click)="onBackToMenu()"
+        aria-label="Volver al menú"
+      >
+        <mat-icon>arrow_back</mat-icon>
+        Menú de medidas
+      </button>
+      <p class="historial-medidas-modal__empty" *ngIf="loading">Cargando...</p>
+      <p class="historial-medidas-modal__error" *ngIf="error">{{ error }}</p>
+      <p class="historial-medidas-modal__empty" *ngIf="isEmptyList">
+        No hay medidas registradas
+      </p>
+      <button
+        type="button"
+        class="historial-medidas-modal__pill"
+        *ngFor="let item of list"
+        (click)="onSelectDate(item)"
+      >
+        {{ formatDate(item.measured_at) }}
+      </button>
+    </div>
+
+    <!-- Vista detalle: fecha como título y lista de medidas -->
+    <div
+      class="historial-medidas-modal__detail-wrap"
+      *ngIf="view === 'detail'"
+      [class.historial-medidas-modal__detail-wrap--zoom-in]="detailZoomIn"
+    >
+      <button
+        type="button"
+        class="historial-medidas-modal__back"
+        (click)="onBack()"
+        aria-label="Volver"
+      >
+        <mat-icon>arrow_back</mat-icon>
+        Atrás
+      </button>
+      <ul class="historial-medidas-modal__detail-list">
+        <li
+          class="historial-medidas-modal__detail-row"
+          *ngFor="let entry of detailEntries"
+        >
+          <span class="historial-medidas-modal__detail-label">{{ entry.label }}</span>
+          <span class="historial-medidas-modal__detail-value">{{ entry.value }}</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>

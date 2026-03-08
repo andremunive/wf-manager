@@ -1,0 +1,74 @@
+<div class="registrar-pago-modal" *ngIf="isOpen" (click)="onBackdropClick()">
+  <div class="registrar-pago-modal__panel" (click)="onPanelClick($event)">
+    <button
+      type="button"
+      class="registrar-pago-modal__close"
+      aria-label="Cerrar"
+      (click)="onClose()"
+    >
+      <mat-icon>close</mat-icon>
+    </button>
+
+    <h2 class="registrar-pago-modal__title">Registrar pago</h2>
+
+    <div class="registrar-pago-modal__loader" *ngIf="loadingPlans">
+      <span class="registrar-pago-modal__loader-text">Cargando...</span>
+    </div>
+
+    <div class="registrar-pago-modal__form" *ngIf="!loadingPlans && plans.length > 0">
+      <label class="registrar-pago-modal__label" for="reg-fecha">Fecha de pago</label>
+      <input
+        id="reg-fecha"
+        type="date"
+        class="registrar-pago-modal__input"
+        [(ngModel)]="fechaPago"
+      />
+
+      <label class="registrar-pago-modal__label" for="reg-plan">Plan</label>
+      <select
+        id="reg-plan"
+        class="registrar-pago-modal__input registrar-pago-modal__select"
+        [(ngModel)]="planId"
+      >
+        <option value="" disabled>Seleccione un plan</option>
+        <option *ngFor="let p of plans" [value]="p.id">{{ p.name }}</option>
+      </select>
+
+      <label class="registrar-pago-modal__label" for="reg-metodo">Método de pago</label>
+      <select
+        id="reg-metodo"
+        class="registrar-pago-modal__input registrar-pago-modal__select"
+        [(ngModel)]="metodoPago"
+      >
+        <option value="" disabled>Seleccione</option>
+        <option value="transferencia">Transferencia</option>
+        <option value="efectivo">Efectivo</option>
+      </select>
+
+      <label class="registrar-pago-modal__label" for="reg-cupon">Cupón (opcional)</label>
+      <input
+        id="reg-cupon"
+        type="text"
+        class="registrar-pago-modal__input"
+        [(ngModel)]="cupon"
+        placeholder="Código de cupón"
+      />
+
+      <button
+        type="button"
+        class="registrar-pago-modal__btn"
+        [disabled]="!canRegister || submitting"
+        (click)="onRegistrar()"
+      >
+        {{ submitting ? 'Registrando...' : 'Registrar' }}
+      </button>
+    </div>
+
+    <p class="registrar-pago-modal__error" *ngIf="!loadingPlans && loadError">
+      No se pudieron cargar los planes. Cierre e intente de nuevo.
+    </p>
+    <p class="registrar-pago-modal__muted" *ngIf="!loadingPlans && !loadError && plans.length === 0">
+      No hay planes disponibles.
+    </p>
+  </div>
+</div>

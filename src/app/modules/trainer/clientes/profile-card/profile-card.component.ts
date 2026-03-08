@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { EstadoCliente } from '../../../../core/enums/estado-cliente.enum';
 
-export type EstadoCliente = 'Activo' | 'Vencido' | 'Por vencer' | 'Vence hoy';
 export type GeneroCliente = 'masculino' | 'femenino';
 
 @Component({
@@ -12,11 +12,15 @@ export class ProfileCardComponent {
   @Input() genero: GeneroCliente = 'masculino';
   @Input() nombre = '';
   @Input() fechaNacimiento = '';
-  @Input() estado: EstadoCliente = 'Activo';
+  @Input() estado: EstadoCliente = EstadoCliente.Activo;
   @Input() fechaVencimiento = '';
   @Input() plan = '';
+  /** Mostrar botón Pago (solo en vista admin) */
+  @Input() showPago = false;
 
   @Output() medidasClick = new EventEmitter<void>();
+  @Output() editarClick = new EventEmitter<void>();
+  @Output() pagoClick = new EventEmitter<void>();
 
   get avatarSrc(): string {
     return this.genero === 'femenino'
